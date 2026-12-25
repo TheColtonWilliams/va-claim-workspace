@@ -118,7 +118,7 @@ It's a chat. You don't have to learn commands.
 | "Where does everything stand?" | One table, every condition |
 | "What am I still missing?" | Gaps in order, with who to ask |
 | "Draft the statement for this condition." | A draft in your words, for you to correct |
-| "Write the short VA.gov description." | Under 400 characters |
+| "Write the short VA.gov description." | Under 400 characters, source-checked, for you to correct |
 | "What would these combine to?" | The combined rating, worked out three ways |
 | "Send it to Drive." | Shows you the list first |
 

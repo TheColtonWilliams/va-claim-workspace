@@ -130,9 +130,9 @@ it reads still goes to the AI company.
 1. **Download it.** On the
    [repository page](https://github.com/TheColtonWilliams/va-claim-workspace),
    click the green **Code** button, then **Download ZIP**. Unzip it somewhere
-   private, not a shared folder. If you use GitHub, click **Use this template**
-   and make your copy **Private**. Don't fork it: a fork of a public repository
-   is public.
+   private, not a shared folder. If you use GitHub, click **Use this template**,
+   make your copy **Private**, then download that copy the same way. Don't fork
+   it: a fork of a public repository is public.
 2. **Get an AI that can open a folder.** This was built with
    [Claude Code](https://code.claude.com/docs/en/desktop-quickstart), which has a
    desktop app and needs a paid Claude account. Check its privacy and training

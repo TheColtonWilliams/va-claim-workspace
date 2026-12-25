@@ -8,6 +8,9 @@ working one real claim. Each round showed what was missing, and each correction
 became a rule. None of that veteran's records or conditions are in here. You
 start empty and grow your own.
 
+Prefer pictures? The [illustrated field guide](https://claude.ai/artifact/Tu5gTgiM8yQiMar6QsrCrD)
+shows the whole method on one page.
+
 ## Start here
 
 **You don't need to install anything or know how to code.** Pick one:
@@ -127,7 +130,9 @@ it reads still goes to the AI company.
 1. **Download it.** On the
    [repository page](https://github.com/TheColtonWilliams/va-claim-workspace),
    click the green **Code** button, then **Download ZIP**. Unzip it somewhere
-   private, not a shared folder.
+   private, not a shared folder. If you use GitHub, click **Use this template**
+   and make your copy **Private**. Don't fork it: a fork of a public repository
+   is public.
 2. **Get an AI that can open a folder.** This was built with
    [Claude Code](https://code.claude.com/docs/en/desktop-quickstart), which has a
    desktop app and needs a paid Claude account. Check its privacy and training
@@ -232,9 +237,10 @@ generally takes VA accreditation
 method. Don't prepare other people's claims, and don't charge anyone for help
 with a claim.
 
-**Issues and pull requests here are for the method and the code.** Don't post
-records, diagnoses or questions about your own claim: they are public, and nobody
-here can advise on a claim. Take those to an accredited representative.
+**Pull requests here are for the method and the code.** Issues are turned off.
+Don't put records, diagnoses or questions about your own claim in a pull request:
+it is public, and nobody here can advise on a claim. Take those to an accredited
+representative.
 
 **Free help exists.** Accredited veterans service organizations work on claims
 at no cost. [Find one on VA.gov](https://www.va.gov/get-help-from-accredited-representative/)

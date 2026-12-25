@@ -4,9 +4,9 @@ The user may provide: $ARGUMENTS (optional — specific ratings to calculate, or
 
 ## How VA Math Works
 
-VA ratings are NOT additive. They use the "whole person" theory:
+VA ratings are not additive. They use the "whole person" theory:
 1. Start with the highest individual rating
-2. Apply the next rating to the REMAINING healthy percentage
+2. Apply the next rating to the remaining healthy percentage
 3. Repeat for all ratings, highest to lowest
 4. Round to nearest 10%
 
@@ -16,7 +16,7 @@ Example: 50% + 30% + 20%
 - Apply 20% to remaining 35%: 35% × 0.20 = 7% → now 72% disabled
 - Round 72% → **70%** combined rating
 
-**Bilateral Factor** (38 CFR 4.26): when a disability affects both arms, both legs or paired skeletal muscles, combine those ratings first, then add 10 percent OF that combined value (not 10 points) before combining with everything else. Read the exception in 4.26(d).
+**Bilateral Factor** (38 CFR 4.26): when a disability affects both arms, both legs or paired skeletal muscles, combine those ratings first, then add 10 percent of that combined value (not 10 points) before combining with everything else. Read the exception in 4.26(d).
 
 ## Instructions
 
@@ -53,7 +53,7 @@ For each scenario, show:
 - If the veteran has said they cannot keep a job because of service-connected conditions, point them to 38 CFR 4.16 (individual unemployability) and their service organization
 - Whether SMC (Special Monthly Compensation) applies for any conditions
 
-### Conditions NOT rated (0% service connection only):
+### Conditions not rated (0% service connection only):
 List these separately — they still matter for medication coverage and secondary claims.
 
 ## Notes

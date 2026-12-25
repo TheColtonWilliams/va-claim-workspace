@@ -20,7 +20,7 @@ The audit preserves **three-hop traceability**: Master Status Report → Evidenc
 1. **Every finding cites a source.** Source file name, date of visit/test, page number in source, provider name. No uncited claims.
 2. **Organize by claimed condition.** The audit is indexed to the VA claim's condition list (from `claim-workspace/CASE_PROFILE.md`), not to the source document's internal structure.
 3. **Preserve pre-service baseline separately** — entry questionnaires, entry exams, early civilian records form the "presumption of soundness" baseline.
-4. **Flag baseline findings that HELP vs. HURT** — e.g., a negative pre-deployment screening HELPS; a pre-service diagnosis of the same condition HURTS direct SC but supports aggravation.
+4. **Flag baseline findings that help and that hurt** — e.g., a negative pre-deployment screening helps; a pre-service diagnosis of the same condition hurts direct SC but supports aggravation.
 5. **Map to the current condition list** (from `claim-workspace/CASE_PROFILE.md`) — for each claimed condition, document what the new corpus adds (positive evidence) AND subtracts (risk flags).
 6. **Rule 1 applies** — never remove existing conditions. If a record names a diagnosis or symptom that is not on the list, put it under "In the Records but Not on the List" as a question for the veteran.
 
@@ -55,8 +55,8 @@ The audit preserves **three-hop traceability**: Master Status Report → Evidenc
 # Recurrent Lab Abnormalities
 [trends worth noting, even if not currently claimed]
 
-# Baseline Findings That HELP the Claim
-# Baseline Findings That HURT the Claim
+# Baseline Findings That Help the Claim
+# Baseline Findings That Hurt the Claim
 
 # In the Records but Not on the List
 [Rule 1 — never remove existing. List each diagnosis or symptom a record names that is not on the claim list, with file and page, as a question for the veteran]

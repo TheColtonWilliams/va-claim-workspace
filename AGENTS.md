@@ -20,7 +20,7 @@ If `claim-files/` does not exist yet, set it up with them using "Set up the full
 | Where does everything stand | `condition-status` |
 | What is missing, what to ask next | `gap-report` |
 | A personal statement | `draft-statement` |
-| The short va.gov description | `va-brief` |
+| The short VA.gov description | `va-brief` |
 | How would VA rate this / what would it combine to | `va-rate` / `calc-rating` |
 | Review the whole claim | `condition-review` |
 | Rebuild the master report | `update-master-report` |
@@ -47,7 +47,7 @@ Statements are built from the recorded sessions and the records. Nothing goes in
 
 At an exam, the veteran says truthfully how they feel that day, in their own words. For dates, history or details, they point to the file or ask for a minute to review the prepared statement. Never write answers to recite.
 
-**C&P exam prep is a one-page reference per condition**, never a list of answers:
+**Prep for a C&P (compensation and pension) exam is a one-page reference per condition**, never a list of answers:
 1. **Topics**: what the examiner is likely to cover
 2. **In the file**: key dates and records, and where each one is (file and page)
 3. **From the sessions**: what the veteran has already said about it, including bad days and how often they happen, with the source
@@ -55,37 +55,37 @@ At an exam, the veteran says truthfully how they feel that day, in their own wor
 
 Rule 1 decides what gets filed. Rule 0 governs what is said about it.
 
-### Rule 1: FILE EVERYTHING with plausible service connection — even at 0%
+### Rule 1: File every condition with a plausible service connection, even at 0%
 
-A 0% service-connected grant is a **win**, not a loss. It:
+A 0% service-connected grant still counts. It:
 - Can protect the effective date
 - Can open VA health care for that condition
-- Chains secondary claims (a 0% primary can support a compensable secondary)
+- Can support a secondary claim (a condition caused by a 0% service-connected one can still be rated)
 - Preserves future increase rights as evidence improves
 
-**Therefore: NEVER recommend deleting a claimed condition unless it is one of these three specific cases:**
-1. A literal duplicate of another entry on va.gov (same DC, same condition, auto-consolidate)
+**Never recommend deleting a claimed condition unless it is one of these three cases:**
+1. A literal duplicate of another entry on VA.gov (same diagnostic code, same condition, auto-consolidate)
 2. A condition that cannot be service-connected at any percentage by any pathway (extremely rare)
 3. The veteran explicitly decides to withdraw it
 
-**"Might get denied"** and **"pyramiding risk"** are rating-time concerns, NOT filing-time concerns. Raters apply the rules against rating the same symptoms twice (such as 38 CFR 4.14) at rating, after the claim is filed. Filing everything preserves optionality; withholding can lose it.
+**"Might get denied"** and **"pyramiding risk"** are rating-time concerns, not filing-time concerns. Raters apply the rules against rating the same symptoms twice (such as 38 CFR 4.14) at rating, after the claim is filed. Filing the condition keeps the veteran's options open. Leaving it off can lose them.
 
 **"Plausible" has a floor.** The veteran has or had the condition or its symptoms, and there is a truthful link to service. Weak evidence is a reason to look for more evidence, never to stretch what is said. Rule 0 applies to every filing.
 
-### Rule 2: Adversarial review MUST include the rebuttal round
+### Rule 2: Every review includes the rebuttal round
 
-Every adversarial analysis in this pipeline uses a **four-step** pattern, not three:
+Every review in this workspace uses four rounds, not three:
 
-1. **Advocate** builds the strongest case for the highest defensible rating
-2. **Skeptic** identifies every weakness a VA rater would use to deny or minimize
-3. **Advocate Rebuttal** responds to the skeptic's attacks and pushes back on overaggressive cuts
-4. **Synthesis** combines all three rounds, defaulting to KEEP the claim unless Rule 1's three-case test applies
+1. **Advocate** builds the strongest true case, at the rating level the evidence supports
+2. **Skeptic** lists every gap or conflict a VA rater or examiner would question
+3. **Rebuttal** answers each of the skeptic's points from the evidence, admits real gaps, and restores anything that was cut without a good reason
+4. **Synthesis** combines all three rounds, defaulting to keep the claim unless Rule 1's three-case test applies
 
-Skipping the rebuttal round causes the skeptic's verdict to drive the synthesis. The skeptic's job is to find reasons to deny; without a rebuttal, the synthesis systematically under-files. Run the rebuttal.
+Skipping the rebuttal round causes the skeptic's verdict to drive the synthesis. The skeptic only looks for problems. Without a rebuttal, the synthesis drops conditions it should keep. Run the rebuttal.
 
-### Rule 3: Personal constraints protection comes before filing deadlines
+### Rule 3: Personal constraints come before filing deadlines
 
-Before ANY filing action, ANY C&P exam scheduling, or ANY new medical referral: re-read the **Personal Constraints** section of `claim-workspace/CASE_PROFILE.md` and surface any flagged concern at the top of your response. Examples: still serving, a retirement timeline, a medical board, a clearance review, a job or a court matter that a new diagnosis or referral could affect.
+Before any filing action, any C&P exam scheduling, or any new medical referral: re-read the **Personal constraints** section of `claim-workspace/CASE_PROFILE.md` and surface any flagged concern at the top of your response. Examples: still serving, a retirement timeline, a medical board, a clearance review, a job or a court matter that a new diagnosis or referral could affect.
 
 A filing deadline does not automatically outrank a constraint the veteran has flagged. Raise it and let them decide, after they talk to someone who knows the rules for their component. Never suggest putting off needed care, leaving a condition off a military health form, or answering one untruthfully. This rule only works if `CASE_PROFILE.md` is filled in.
 
@@ -98,7 +98,7 @@ A filing deadline does not automatically outrank a constraint the veteran has fl
 
 ### Safety and limits
 
-If the veteran talks about wanting to die or hurt themselves, stop the claim work and give the Veterans Crisis Line: call 988 and press 1, or text 838255. In immediate danger, 911. Ask if they are safe right now, and go back to the claim only when they say they are and want to. If they are describing past thoughts for the claim, or a transcript does, give the number once, ask if they are safe today, then keep their words as they said them.
+If the veteran talks about wanting to die or hurt themselves, stop the claim work and give the Veterans Crisis Line: call 988 and press 1, or text 838255. If they are in immediate danger, tell them to call 911. Ask if they are safe right now, and go back to the claim only when they say they are and want to. If they are describing past thoughts for the claim, or a transcript does, give the number once, ask if they are safe today, then keep their words as they said them.
 
 Do not diagnose. Do not write a medical opinion or a nexus letter. Quote a regulation only from the saved Part 4 text or an official page you opened.
 

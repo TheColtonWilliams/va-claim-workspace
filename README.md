@@ -52,7 +52,7 @@ the plan, the checklist and the questions without sharing any records.
 
 1. **Get free help lined up.** [Find an accredited service organization](https://www.va.gov/get-help-from-accredited-representative/).
    Still serving? Read [Stay honest and stay legal](#stay-honest-and-stay-legal)
-   before you file or book anything.
+   before you file anything or schedule an exam or appointment.
 2. **Ask for your records.** They can take a while. START_HERE has the
    [list of where to ask](START_HERE.md#step-2-get-the-records).
 3. **Get your interview questions** from the AI and pick one body area.
@@ -78,8 +78,9 @@ flowchart TD
 2. **Talk.** Get on a recorded call with someone who knows you. They ask, you
    answer. Don't inflate it and don't play it down: the real frequency,
    the real bad day, the real workaround.
-3. **Argue.** The assistant builds your best case, attacks it the way a rater
-   would, answers the attack, then settles on what holds up.
+3. **Argue.** The assistant builds your strongest true case, questions it the
+   way a rater would, answers each question from the evidence, then keeps what
+   holds up.
 4. **Check.** A separate checker that did not write the draft traces every line
    back to something you said or a record. What fails gets fixed or cut.
 5. **Ask.** Whatever is missing becomes the next questions and the next records
@@ -114,8 +115,8 @@ It's a chat. You don't have to learn commands.
 | "Where does everything stand?" | One table, every condition |
 | "What am I still missing?" | Gaps in order, with who to ask |
 | "Draft the statement for this condition." | A draft in your words, for you to correct |
-| "Write the short va.gov description." | Under 400 characters |
-| "What would these combine to?" | VA math in three scenarios |
+| "Write the short VA.gov description." | Under 400 characters |
+| "What would these combine to?" | The combined rating, worked out three ways |
 | "Send it to Drive." | Shows you the list first |
 
 ## Set up the full workspace
@@ -130,8 +131,8 @@ it reads still goes to the AI company.
 2. **Get an AI that can open a folder.** This was built with
    [Claude Code](https://code.claude.com/docs/en/desktop-quickstart), which has a
    desktop app and needs a paid Claude account. Check its privacy and training
-   settings before you load records. If you'd rather use the terminal and never
-   have, here is a [beginner's guide](https://code.claude.com/docs/en/terminal-guide).
+   settings before you load records. If you'd rather use the terminal but have
+   never used one, here is a [beginner's guide](https://code.claude.com/docs/en/terminal-guide).
 3. **Install [Python](https://www.python.org/downloads/)** 3.11 or newer.
 4. **Open the folder in your AI and say:** "Set this up for me using the README,
    then help me fill in my case profile."
@@ -179,8 +180,9 @@ gdrive init "<folder on your Drive>"      # the one folder it may touch
 ```
 
 `init` works once and then locks. Until you run it, every transfer is refused.
-Syncing never deletes anything unless you add `--delete`, which only sends Drive
-files to Drive trash. On Windows, type `.venv\Scripts\gdrive` wherever this page
+Syncing never deletes anything unless you add `--delete`. With it, a Drive file
+that has no copy on your computer goes to Drive trash. Nothing on your computer is
+deleted. On Windows, type `.venv\Scripts\gdrive` wherever this page
 says `gdrive`. Run the tests with `pip install -e ".[dev]" && pytest`.
 
 ### Which AI
@@ -227,7 +229,8 @@ up.
 generally takes VA accreditation
 ([VA Office of General Counsel](https://www.va.gov/OGC/Accreditation.asp),
 [38 CFR 14.629](https://www.law.cornell.edu/cfr/text/38/14.629)). Share the
-method. Don't run other people's claims, and don't charge for it.
+method. Don't prepare other people's claims, and don't charge anyone for help
+with a claim.
 
 **Issues and pull requests here are for the method and the code.** Don't post
 records, diagnoses or questions about your own claim: they are public, and nobody
@@ -252,9 +255,10 @@ out loud on a recording.
 **Nexus letters come from providers.** You can bring a provider your timeline
 and records. The medical opinion has to be theirs.
 
-**Still serving?** A diagnosis, an exam or a referral can affect retention. Talk
-to someone who knows the rules for your component first, and write it in your
-case profile so the assistant raises it.
+**Still serving?** A diagnosis, an exam or a referral can affect retention. Before
+you file, talk to someone who knows the rules for your component, and write the
+concern in your case profile so the assistant raises it. Don't put off care you
+need, and answer every military health form truthfully.
 
 **In crisis?** The Veterans Crisis Line is free and open all day, every day: call
 988 and press 1, or text 838255.

@@ -51,7 +51,7 @@ Generate a prioritized evidence gap report across all claimed VA disability cond
 ## Output
 
 ### Priority Action Matrix
-Display a table sorted by IMPACT (potential rating gain × likelihood of success):
+Display a table sorted by how much the missing evidence matters to the decision, then by effort:
 
 | Priority | Condition | Potential Rating | Biggest Gap | Specific Action | Effort |
 |---|---|---|---|---|---|

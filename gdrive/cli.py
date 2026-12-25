@@ -70,7 +70,7 @@ def _get_drive(config: GDriveConfig | None = None) -> GoogleDrive:
 @click.option("--verbose", "-v", is_flag=True, help="Enable verbose output.")
 @click.pass_context
 def main(ctx: click.Context, verbose: bool) -> None:
-    """gdrive — Google Drive CLI via rclone."""
+    """gdrive: move files between this computer and one Google Drive folder."""
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
@@ -163,7 +163,7 @@ def upload(ctx: click.Context, local_path: str, remote_path: str) -> None:
     try:
         drive = _get_drive(ctx.obj["config"])
         drive.upload(local_path, remote_path)
-        click.echo(f"Uploaded '{local_path}' → '{remote_path or 'Drive root'}'")
+        click.echo(f"Uploaded '{local_path}' → '{remote_path or 'your Drive folder'}'")
     except GDriveError as e:
         click.echo(f"Error: {e}", err=True)
         sys.exit(1)
@@ -173,7 +173,7 @@ def upload(ctx: click.Context, local_path: str, remote_path: str) -> None:
 @click.argument("local_dir")
 @click.argument("remote_dir", default="")
 @click.option("--direction", "-d", type=click.Choice(["up", "down"]), default="up",
-              help="Sync direction: up (local→remote) or down (remote→local).")
+              help="Sync direction: up (computer to Drive) or down (Drive to computer).")
 @click.option("--dry-run", is_flag=True, help="Show what would be done.")
 @click.option("--delete", is_flag=True,
               help="Up only: send Drive files with no local copy to Drive trash.")
@@ -187,9 +187,11 @@ def sync(ctx: click.Context, local_dir: str, remote_dir: str,
                             dry_run=dry_run, delete=delete)
         if output.strip():
             click.echo(output)
-        label = "→ remote" if direction == "up" else "← remote"
-        prefix = "[DRY RUN] " if dry_run else ""
-        click.echo(f"{prefix}Sync complete ({label})")
+        label = "computer to Drive" if direction == "up" else "Drive to computer"
+        if dry_run:
+            click.echo(f"Dry run only ({label}). Nothing was changed.")
+        else:
+            click.echo(f"Sync complete ({label})")
     except GDriveError as e:
         click.echo(f"Error: {e}", err=True)
         sys.exit(1)

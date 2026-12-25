@@ -1,6 +1,6 @@
 Rebuild the Master Status Report from all source evidence, meeting notes, analyses, and CFR criteria.
 
-This skill regenerates the entire Master Status Report from scratch using ground-truth sources. It does NOT append — it replaces the report with a clean, current, comprehensive version.
+This skill regenerates the entire Master Status Report from scratch using ground-truth sources. It does not append — it replaces the report with a clean, current, comprehensive version.
 
 ## Step 1: Read ALL Source Material
 
@@ -19,7 +19,7 @@ Read every source below. Use `source .venv/bin/activate && python scripts/doc_re
 - `claim-files/reference/Interview_Guide.docx` — interview structure and session plan
 
 ### All Meeting Analyses
-Read every `*_ANALYSIS.docx` file in `claim-files/va_claim/interviews/`. These contain the adversarial advocate/skeptic findings for each condition.
+Read every `*_ANALYSIS.docx` file in `claim-files/va_claim/interviews/`. These contain the advocate and skeptic findings for each condition.
 
 ### All Evidence Audits
 Read every `*_EVIDENCE_AUDIT.docx` file in `claim-files/va_claim/interviews/` and `claim-files/medical_records/`. These cross-reference testimony against actual medical records.
@@ -57,29 +57,29 @@ Form 21-526EZ Deadline: [from CASE_PROFILE.md, if any]
 - Combined rating estimates (conservative/expected/optimistic — use VA math from the analyses)
 - Document inventory (count all analysis, audit, and evidence files)
 
-### VA.GOV SUBMISSION CHEAT SHEET — For Each Condition on the Filing
+### VA.GOV FILING REFERENCE — For Each Condition on the Filing
 
-This section is the primary action-oriented output of the report. It mirrors the va.gov Form 21-526EZ Step 2 (Conditions) workflow and must be ordered to match the veteran's current va.gov Conditions list. Pull the current filing order from the most recent paste in the conversation history or from the veteran's va.gov application. If the order is unknown, ask the user to paste their current conditions list before generating this section.
+This section is the part of the report the veteran acts on. It mirrors the VA.gov Form 21-526EZ Step 2 (Conditions) workflow and must be ordered to match the veteran's current VA.gov Conditions list. Pull the current filing order from the most recent paste in the conversation history or from the veteran's VA.gov application. If the order is unknown, ask the user to paste their current conditions list before generating this section.
 
 For EACH condition in the filing order, emit one block with exactly these elements:
 
-1. **Heading**: `N. <exact va.gov condition name> — Select (A|B|C|D) <label>`
+1. **Heading**: `N. <exact VA.gov condition name> — Select (A|B|C|D) <label>`
    - `(A) Direct` — "My condition was caused by an injury or exposure during my military service"
    - `(B) Secondary` — "My condition was caused by another service-connected disability I already have"
    - `(C) Aggravated` — "My condition existed before I served in the military, but it got worse because of my military service"
    - `(D) VA care` — "My condition was caused by an injury or event that happened when I was receiving VA care"
 
-2. **For (B) Secondary only**: State which primary service-connected disability to select from the va.gov dropdown when prompted.
+2. **For (B) Secondary only**: State which primary service-connected disability to select from the VA.gov dropdown when prompted.
 
 3. **Flag lines (when applicable)**:
    - `**NOTE**`: conditions likely to be rated together
    - `**WARNING**`: high denial risk requiring the user's attention before submission
-   - `**CRITICAL**`: something the description must include and does not
+   - `**MISSING**`: something the description must include and does not
    - `**DECISION NEEDED**`: conditions requiring a user choice before filing
-   - `**KEY EVIDENCE**`: non-obvious records already in the file that should be leveraged
+   - `**KEY EVIDENCE**`: non-obvious records already in the file that should be used
 
-4. **The 400-character brief description** — ready to paste into the va.gov "Please briefly describe" box. Must:
-   - Be under 400 characters (hard limit; va.gov truncates)
+4. **The 400-character brief description** — ready to paste into the VA.gov "Please briefly describe" box. Must:
+   - Be under 400 characters (hard limit; VA.gov truncates)
    - Include specific dates, providers, facilities, and document names where available
    - Use rating-criteria wording only where the source supports it
    - Cite the strongest record tying it to service, with its date
@@ -97,15 +97,14 @@ Identify issues that affect MULTIPLE conditions. Pull these from:
 - Anti-combination and pyramiding rules from CFR that affect the claim strategy
 
 ### INTERVIEW SESSION STATUS
-Map each meeting to the Interview Guide's session structure (adjust session count/topics to match your own guide):
-(use the sessions in `Interview_Guide.docx`)
+Map each meeting to the sessions in `Interview_Guide.docx`.
 
 For each session: status (DONE/PARTIALLY DONE/NOT STARTED), which meeting(s) covered it, key findings, and remaining gaps from the analyses.
 
 ### CONDITION DETAILS (Tiered)
-For EACH condition, organize into tiers based on evidence strength and value:
-- **Tier 1: Near-Certain (High Value)** — strong evidence, high rating potential, low denial risk
-- **Tier 2: Solid Claims (10-30%)** — good evidence, moderate value
+For EACH condition, organize into tiers based on evidence strength:
+- **Tier 1: Strong evidence** — strong evidence, low denial risk
+- **Tier 2: Good evidence** — good evidence, some gaps
 - **Tier 3: Needs Work Before Filing** — evidence gaps must be filled
 - **Tier 4: High Risk** — high denial risk. Still filed (AGENTS.md Rule 1); say plainly what is missing
 
@@ -159,17 +158,17 @@ Show the user:
 2. Top 5 most urgent action items
 3. Any new cross-cutting issues discovered
 4. Current combined rating estimate
-5. Flag any conditions where the va.gov submission cheat sheet is missing because the filing order is unknown
+5. Flag any conditions where the VA.gov filing reference is missing because the filing order is unknown
 
-## Idempotent Build Requirements
+## Rebuild rules
 
 This report is rebuilt repeatedly as new evidence develops. Every rebuild must:
 
 - **Replace, not append** — never carry forward stale content. Read all source files fresh each time.
-- **Preserve the va.gov filing order** — if the user has previously pasted their va.gov Conditions list, use that exact order. If not, ask them to paste it before generating the cheat sheet.
-- **Auto-populate the va.gov Submission Cheat Sheet** for every condition on the filing, copying the 400-char briefs from the analyses. If an analysis lacks a brief, say so and point to the `va-brief` skill. Do not draft one here.
-- **Integrate newly analyzed conditions** into both the tiered Condition Details section AND the va.gov Submission Cheat Sheet. Never leave a condition in the "not analyzed" state — if a condition is on the filing but has no analysis, research it inline or flag it as a blocking action item.
+- **Preserve the VA.gov filing order** — if the user has previously pasted their VA.gov Conditions list, use that exact order. If not, ask them to paste it before generating the filing reference.
+- **Auto-populate the VA.gov filing reference** for every condition on the filing, copying the 400-char briefs from the analyses. If an analysis lacks a brief, say so and point to the `va-brief` skill. Do not draft one here.
+- **Integrate newly analyzed conditions** into both the tiered Condition Details section AND the VA.gov filing reference. Never leave a condition in the "not analyzed" state — if a condition is on the filing but has no analysis, research it inline or flag it as a blocking action item.
 - **Update condition counts** in the Executive Summary to reflect the current state.
 - **Correct stale information** from prior reports (e.g., if a "not analyzed" flag existed but the condition is now analyzed, remove the flag and move the condition into the appropriate tier).
 
-IMPORTANT: Do NOT push to remote. The user will `/push` when ready.
+Do not push to remote. The user will `/push` when ready.

@@ -11,7 +11,7 @@ Show a comprehensive readiness dashboard for all claimed VA disability condition
 
 ## Dashboard Output
 
-Display a table for EVERY condition with these columns:
+Display a table for every condition with these columns:
 
 | # | Condition | DC | Est. Rating | Diagnosed? | In Records? | Interviewed? | Analysis Done? | Statement Draft? | Nexus Needed? | Buddy Stmt? | DBQ Needed? | Readiness |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Then show:
 - Estimated combined VA rating (VA math): X%
 
 ### Priority Actions (Top 10)
-Ordered by impact (highest potential rating gain per effort), list the single most impactful action for the 10 conditions that would benefit most.
+List the one action that would close the biggest evidence gap for each of the 10 conditions that need it most. Put the easiest actions first.
 
 ### Interview Session Status
 Show which interview sessions (per the interview guide) are complete, partial, or not yet done, and what conditions each covers.

@@ -1,4 +1,4 @@
-Generate the 400-character va.gov submission description for a condition.
+Generate the 400-character VA.gov submission description for a condition.
 
 The user will provide: $ARGUMENTS (condition name, or "all" for every condition)
 
@@ -18,7 +18,7 @@ Determine the causation type:
 - **Presumptive (PACT Act)**: Direct, but flag the presumptive basis.
 - **Pre-existing aggravation**: "My condition existed before I served but got worse because of my military service."
 
-Then draft the 400-character brief description. The brief MUST:
+Then draft the 400-character brief description. The brief must:
 1. State the specific in-service cause (event, injury, exposure, or primary condition)
 2. Include dates and locations where possible (pull these from `CASE_PROFILE.md`)
 3. Say only what a record, a transcript or the veteran supports. Mark anything else as a question
@@ -29,8 +29,8 @@ Then draft the 400-character brief description. The brief MUST:
 ## Quality Check
 
 For each brief:
-- Count characters (MUST be ≤ 400)
-- Verify it answers the va.gov question format exactly
+- Count characters (must be ≤ 400)
+- Verify it answers the VA.gov question format exactly
 - Check that it contains a clear causal link
 - Flag if the connection is weak and say what evidence is missing
 
@@ -41,7 +41,7 @@ Display each condition with:
 - The 400-character brief
 - Character count
 - Strength rating (STRONG / ADEQUATE / WEAK)
-- If WEAK: what would make it stronger
+- If WEAK: what evidence is missing
 
 If $ARGUMENTS is "all", also save all briefs to a single document:
 `source .venv/bin/activate && python scripts/doc_write.py "./claim-files/va_claim/VA_Gov_Briefs.docx" -`

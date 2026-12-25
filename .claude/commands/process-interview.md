@@ -6,9 +6,9 @@ The user will provide: $ARGUMENTS (a meeting name, number, or filename)
 
 Before running agents, confirm you will enforce:
 
-1. **FILE EVERYTHING with plausible service connection** — 0% SC can open VA health care for that condition, can protect the effective date, and can support secondary claims. Never recommend deleting a condition from a claim except for literal va.gov duplicates, truly non-connectable conditions, or explicit user withdrawal. "Might get denied" and "pyramiding risk" are rating-time concerns, NOT filing-time concerns.
-2. **Four-round adversarial pattern** — advocate → skeptic → **advocate rebuttal** → synthesis. Do NOT skip the rebuttal round.
-3. **Personal constraints flag** — read `claim-workspace/CASE_PROFILE.md`'s Personal Constraints section and surface any flagged concern at the top of any response that touches filing timing, C&P scheduling, or new medical referrals.
+1. **File everything with a plausible service connection** — 0% SC can open VA health care for that condition, can protect the effective date, and can support secondary claims. Never recommend deleting a condition from a claim except for literal VA.gov duplicates, truly non-connectable conditions, or explicit user withdrawal. "Might get denied" and "pyramiding risk" are rating-time concerns, NOT filing-time concerns.
+2. **Four-round pattern** — advocate → skeptic → **advocate rebuttal** → synthesis. Do not skip the rebuttal round.
+3. **Personal constraints flag** — read `claim-workspace/CASE_PROFILE.md`'s Personal constraints section and surface any flagged concern at the top of any response that touches filing timing, C&P scheduling, or new medical referrals.
 
 ## Setup
 
@@ -22,7 +22,7 @@ Before running agents, confirm you will enforce:
    - `claim-files/va_claim/Disability_Tracker.xlsx` — current tracker status
 5. Identify which conditions were discussed in this transcript.
 
-## Adversarial Analysis — Four-Round Pattern
+## Analysis — Four-Round Pattern
 
 Launch TWO agents in parallel (advocate + skeptic), then run an advocate rebuttal round, then synthesize.
 
@@ -30,7 +30,7 @@ Launch TWO agents in parallel (advocate + skeptic), then run an advocate rebutta
 
 Prompt this agent with:
 ```
-You are a veteran's disability claim advocate with deep expertise in CFR Title 38 Part 4. Your job is to build the STRONGEST possible case for the HIGHEST defensible rating for each condition.
+You are a veteran's disability claim advocate with deep expertise in CFR Title 38 Part 4. Your job is to build the strongest case the evidence supports for the highest defensible rating for each condition.
 
 VETERAN CONTEXT: [paste the relevant fields from claim-workspace/CASE_PROFILE.md — name, branch/component, MOS, service locations and dates, known exposures/incidents]
 
@@ -49,7 +49,7 @@ For EACH condition in the transcript, provide:
 2. **STRONGEST EVIDENCE**: Direct quotes from the transcript that map to CFR rating criteria language
 3. **CFR CRITERIA MET**: The rating-schedule criteria the testimony supports, each beside the veteran's own words
 4. **PERSONAL STATEMENT LANGUAGE**: Draft 2-3 paragraphs in the veteran's own words, using examples from the transcript. Cover the criteria the testimony meets. Do not write around the ones it does not
-5. **VA.GOV 400-CHAR BRIEF**: Draft the brief description for va.gov submission (direct, secondary, or presumptive format)
+5. **VA.GOV 400-CHAR BRIEF**: Draft the brief description for VA.gov submission (direct, secondary, or presumptive format)
 6. **SECONDARY CONNECTIONS**: How this condition connects to or is caused/aggravated by other service-connected conditions
 7. **PRESUMPTIVE APPLICABILITY**: Whether PACT Act or other presumptive categories apply
 
@@ -60,7 +60,7 @@ Be as strong as the source and no stronger. Keep the veteran's own hedges. Do no
 
 Prompt this agent with:
 ```
-You are a VA Compensation & Pension examiner and claims rater. Your job is to find EVERY weakness, inconsistency, and gap that the VA would use to DENY or MINIMIZE each claimed condition. You are not hostile. You read the file the way a careful rater or examiner would.
+You are a VA Compensation & Pension examiner and claims rater. Your job is to find every weakness, inconsistency and gap a careful rater or examiner would see in each claimed condition. You are not hostile. You read the file the way a careful rater or examiner would.
 
 VETERAN CONTEXT: [paste the relevant fields from claim-workspace/CASE_PROFILE.md]
 
@@ -75,7 +75,7 @@ CONDITIONS DISCUSSED: [list conditions identified]
 
 For EACH condition, analyze as a skeptical VA rater:
 
-1. **LIKELY VA RATING**: What rating the VA would ACTUALLY assign based on this evidence alone (usually lower than what the veteran hopes for)
+1. **LIKELY VA RATING**: What rating the VA would likely assign on the evidence in the file (usually lower than what the veteran hopes for)
 2. **DENIAL RISK**: Rate as LOW / MEDIUM / HIGH with explanation
 3. **EVIDENCE GAPS**: Specific evidence the VA will say is missing (e.g., "no current diagnosis on file", "no in-service documentation", "no nexus opinion")
 4. **INCONSISTENCIES**: Anything in the transcript that contradicts military records, prior statements, or medical evidence
@@ -86,7 +86,7 @@ For EACH condition, analyze as a skeptical VA rater:
 
 Be thorough and hard to satisfy. The veteran is better served by hearing hard truths now than getting a denial letter later. Think like a careful rater who has to justify every rating from the file.
 
-IMPORTANT: Identify denial risks and evidence gaps. Do NOT recommend removing any claimed condition — that decision is reserved for the synthesis step, which applies AGENTS.md Rule 1 (file everything with a truthful link to service; a 0% grant still counts).
+Identify denial risks and evidence gaps. Do not recommend removing any claimed condition — that decision is reserved for the synthesis step, which applies AGENTS.md Rule 1 (file everything with a truthful link to service; a 0% grant still counts).
 ```
 
 ### Agent 3: Advocate Rebuttal (run AFTER Agent 1 and Agent 2 return)
@@ -94,11 +94,11 @@ IMPORTANT: Identify denial risks and evidence gaps. Do NOT recommend removing an
 Once both initial agents return, launch a third agent to rebut the skeptic:
 
 ```
-You are the veteran's advocate, responding to a VA skeptic's critique of the claim. Your job is to push back on every overly aggressive cut and reframe rating-time concerns as filing-time non-issues.
+You are the veteran's advocate, responding to a VA skeptic's critique of the claim. Your job is to answer each skeptic point from the record and to say which concerns are decided at rating and do not affect whether to file.
 
 VETERAN CONTEXT: [paste the relevant fields from claim-workspace/CASE_PROFILE.md]
 
-AGENTS.md CORE RULE: FILE EVERYTHING with plausible service connection. 0% SC is a WIN — it can open VA health care for that condition, can protect the effective date, and can support secondary claims. NEVER accept a "remove this" recommendation from the skeptic unless the condition falls into one of three cases: (a) literal va.gov duplicate, (b) truly non-connectable by any pathway, (c) user explicit withdrawal. "Might get denied" and "pyramiding risk" are rating-time concerns, NOT filing-time concerns. Raters apply the rules against rating the same symptoms twice (such as 38 CFR 4.14) at rating; filing everything preserves optionality.
+AGENTS.md core rule: file everything with a plausible service connection. A 0% grant still counts. It can open VA health care for that condition, can protect the effective date, and can support secondary claims. Never accept a "remove this" recommendation from the skeptic unless the condition falls into one of three cases: (a) literal VA.gov duplicate, (b) truly non-connectable by any pathway, (c) user explicit withdrawal. "Might get denied" and "pyramiding risk" are rating-time concerns, NOT filing-time concerns. Raters apply the rules against rating the same symptoms twice (such as 38 CFR 4.14) at rating; filing each condition keeps the veteran's options open.
 
 ADVOCATE ORIGINAL ANALYSIS:
 [paste Agent 1 output]
@@ -115,9 +115,9 @@ For each condition:
    - "Lab finding not ratable" → Say plainly that VA treats a lab result alone as not a disability (61 FR 20445), so it is usually denied service connection. Ask whether a provider has diagnosed a condition behind it. Keep it on the list unless the veteran decides to withdraw it (Rule 1, case 3).
    - "Weak nexus / no current diagnosis" → File anyway if there is a truthful link to service, and list the evidence still needed. Cite a court decision or VA manual only if you have opened it.
 2. **DEFEND against any remove/withdraw recommendation**. Unless the condition meets Rule 1's three-case test, the rebuttal must explicitly say "KEEP — file anyway."
-3. **Reinforce the structural-edits-only posture**. Acceptable synthesis outputs are: rename, split, change secondary nexus. NOT acceptable: delete, defer, withdraw (except Rule 1 cases).
+3. **Limit the synthesis to structural edits**. Acceptable synthesis outputs are: rename, split, change secondary nexus. Not acceptable: delete, defer, withdraw (except Rule 1 cases).
 
-Return a structured rebuttal with one section per condition. Be direct — the skeptic's tone was adversarial, and so should yours.
+Return a structured rebuttal with one section per condition. Be direct. Answer each point with a source.
 ```
 
 ## Synthesis
@@ -126,9 +126,9 @@ After all three agents return (advocate, skeptic, rebuttal), synthesize their fi
 
 1. **CONDITION NAME & DIAGNOSTIC CODE**
 2. **ADVOCATE TARGET**: [rating] — SKEPTIC ESTIMATE: [rating] — **REBUTTAL VERDICT**: keep/rename/split/secondary
-3. **FINAL RECOMMENDED RATING**: Based on the debate, what's realistically achievable (and floor if the skeptic wins)
+3. **FINAL RECOMMENDED RATING**: Based on the debate, the rating the record realistically supports (and the floor if the skeptic's points stand)
 4. **STATEMENT LANGUAGE**: Revise the advocate's personal statement language in light of the skeptic's points, using sourced material only. The final language should:
-   - Use the veteran's authentic voice and real examples
+   - Use the veteran's own voice and real examples
    - Give frequencies, durations and effects the veteran actually stated. If one is missing, ask
    - Never overstate — every claim must be truthfully defensible
    - Give a reason for a past "no" answer, a gap in care or a conflict only if the veteran gave that reason, and cite where. Otherwise leave it out and add the question to item 8
@@ -183,4 +183,4 @@ Save the full analysis as a new .docx document:
 
 Then display a summary table to the user showing each condition with: target rating, realistic rating, denial risk, and top action item. Under it, say how many source-check failures were found, fixed and cut, and list what was cut. Remind the user that the statement language is a draft: they read every sentence and correct it before signing.
 
-IMPORTANT: Do NOT push to remote. The user will `/push` when ready.
+Do not push to remote. The user will `/push` when ready.

@@ -5,7 +5,7 @@ body:
     attributes:
       value: |
         **This page is public.** Never post your conditions, records, names or ID numbers.
-        No help with individual claims here.
+        Nobody here can help with an individual claim. An accredited veterans service organization can, for free.
   - type: textarea
     id: what
     attributes:

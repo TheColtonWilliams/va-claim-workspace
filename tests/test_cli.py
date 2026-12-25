@@ -167,7 +167,8 @@ class TestSyncCommand:
         mock_drive.sync.return_value = "would copy file.txt\n"
         result = runner.invoke(main, ["sync", "/local", "--dry-run"])
         assert result.exit_code == 0
-        assert "[DRY RUN]" in result.output
+        assert "Dry run only" in result.output
+        assert "Sync complete" not in result.output
 
 
 class TestInitCommand:

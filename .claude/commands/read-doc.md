@@ -1,0 +1,11 @@
+Read a document from `./claim-files/` and display its full content.
+
+The user will provide a filename or partial match as: $ARGUMENTS
+
+1. Find the matching file in `./claim-files/` (search recursively, match partial names case-insensitively)
+2. If multiple matches, list them and ask the user to pick
+3. Read the file content:
+   - For .docx/.xlsx/.csv: `source .venv/bin/activate && python scripts/doc_read.py <file_path>`
+   - For .pdf: Use the Read tool directly
+   - For .txt/.md: Use the Read tool directly
+4. Display the full content

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "va-claim-workspace"
+version = "0.1.0"
+description = "Chat-driven workspace for preparing your own VA disability claim"
+requires-python = ">=3.11"
+authors = [{name = "TheColtonWilliams"}]
+license = {text = "Apache-2.0"}
+dependencies = ["click>=8.0", "python-docx>=1.1", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+gdrive = "gdrive.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gdrive*"]
+
+[tool.pytest.ini_options]
+markers = ["integration: marks tests requiring network access (deselect with '-m \"not integration\"')"]

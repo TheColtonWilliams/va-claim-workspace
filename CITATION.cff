@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: VA claim workspace
+message: If you use or adapt this method, please credit it as below.
+type: software
+authors:
+  - alias: TheColtonWilliams
+repository-code: https://github.com/TheColtonWilliams/va-claim-workspace
+license:
+  - CC-BY-4.0
+  - Apache-2.0

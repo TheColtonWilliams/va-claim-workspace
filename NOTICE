@@ -1,0 +1,12 @@
+VA claim workspace
+Copyright 2026 TheColtonWilliams
+https://github.com/TheColtonWilliams/va-claim-workspace
+
+Method, rules, skills and documentation: CC BY 4.0 (see LICENSE).
+Python code in gdrive/, scripts/ and tests/: Apache License 2.0 (see LICENSE-CODE).
+
+If you share this or something built from it, keep this credit:
+
+  Based on "VA claim workspace" by TheColtonWilliams
+  https://github.com/TheColtonWilliams/va-claim-workspace
+  Licensed under CC BY 4.0. Changes: <say what you changed>

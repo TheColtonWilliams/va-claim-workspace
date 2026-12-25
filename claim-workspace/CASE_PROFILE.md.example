@@ -1,0 +1,51 @@
+# Case profile
+
+Every skill reads this file to learn who the claim is about. Copy it to
+`CASE_PROFILE.md` in this folder and fill it in. Git ignores the filled-in copy.
+Your AI assistant will read it, so its contents go to that AI's provider.
+Leave out your Social Security number, DoD ID and clearance details.
+
+## Veteran
+
+- **Name or initials:**
+- **Branch and component:**
+- **Job code and title:**
+- **Still serving?** (yes / no / drilling)
+- **Claim phase:** (building / filed, exams pending / decided / in review)
+- **Filing deadline, if any:**
+
+## Service history
+
+| Location | Dates | Orders type | Notes (duty, exposures, incidents) |
+|---|---|---|---|
+| | | | |
+
+## Exposures and events
+
+One line each: what, where, when, and which record shows it.
+
+-
+
+## Personal constraints (read before any filing action)
+
+Anything that matters more than filing fast. Rule 3 in `AGENTS.md` makes the
+assistant raise these before it recommends a filing, an exam or a referral.
+Think about: still serving, a retirement timeline, a medical board, a clearance
+review, a job, a court matter.
+
+If nothing applies, write "None, checked on YYYY-MM-DD".
+
+-
+
+## Conditions
+
+| # | Condition | How it connects to service | State (idea / drafted / filed / decided) |
+|---|---|---|---|
+| 1 | | | |
+
+## People
+
+First names only for anyone who appears in recordings or notes, and who they are
+to you. Ask them before you put their words in a file.
+
+-

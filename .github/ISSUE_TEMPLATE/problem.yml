@@ -1,0 +1,15 @@
+name: Problem with the method or the code
+description: Something in the instructions or the tools is wrong, unclear or broken.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Never post your conditions, records, names or ID numbers.
+        No help with individual claims here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and where?
+      description: Name the file and the step. Leave out anything about your own claim.
+    validations:
+      required: true

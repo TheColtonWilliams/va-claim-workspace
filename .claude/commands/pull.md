@@ -1,6 +1,12 @@
-Bring new files from the claim folder on Google Drive into `./claim-files/`. Use when the user asks for new files or has just finished a recorded session.
+Bring new files from the claim folder on Google Drive into `./claim-files/`. Use only in a workspace that uses Drive, when the user asks what is new on Drive. For a file that is already on this computer, see "Working with files" in AGENTS.md.
 
 This never deletes or overwrites a local file.
+
+If the Storage line in `CASE_PROFILE.md` says local only, is blank or still shows both choices, do not run any `gdrive` command. Tell the user their files live on this computer only, so there is nothing to bring down, and that new records go straight into `./claim-files/`. If they answer that they have turned Drive on, write that on the Storage line and carry on.
+
+If the line says Google Drive and `gdrive` answers "No Drive folder is set" or "rclone not found", stop and say Drive is not connected on this computer.
+
+In either of those cases, asking what is on Drive counts as bringing Drive up, so say once that turning it on is their choice and that the steps are under "Google Drive (optional)" in the README. Offer to walk them through those steps. They run `gdrive setup` and `gdrive init` themselves, because the sign-in and the choice of folder are theirs. Do not run either command for them.
 
 1. See what is new:
 ```

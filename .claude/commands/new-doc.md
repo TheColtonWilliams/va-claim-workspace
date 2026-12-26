@@ -11,4 +11,4 @@ The user will provide instructions as: $ARGUMENTS
 4. Read it back to confirm: `source .venv/bin/activate && python scripts/doc_read.py "./claim-files/<filename>.docx"`
 5. Show the user what was created.
 
-Do not push to remote automatically. The user will `/push` when ready.
+Leave the file in `./claim-files/`. Do not send it to Drive unless the user asks.

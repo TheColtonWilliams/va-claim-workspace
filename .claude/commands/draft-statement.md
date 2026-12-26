@@ -139,4 +139,4 @@ Display the final statement to the user, highlighting:
 - Any evidence gaps that remain, and the record or question that would close each one
 - The one-page exam reference for this condition (AGENTS.md Rule 0)
 
-Do not push to remote. The user will `/push` when ready.
+Leave the file in `./claim-files/`. Do not send it to Drive unless the user asks.

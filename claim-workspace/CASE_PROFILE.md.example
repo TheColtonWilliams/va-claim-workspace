@@ -14,6 +14,15 @@ Leave out your Social Security number, DoD ID and clearance details.
 - **Claim phase:** (building / filed, exams pending / decided / in review)
 - **Filing deadline, if any:**
 
+## Where the files live
+
+- **Storage:** (local only / Google Drive)
+
+Local only is the default: your records stay in `claim-files/` on this computer,
+nothing goes to Google Drive, and backing up this whole project folder is
+yours to do. Write Google Drive only after you have run `gdrive init` (README,
+"Google Drive (optional)").
+
 ## Service history
 
 | Location | Dates | Orders type | Notes (duty, exposures, incidents) |

@@ -1,10 +1,10 @@
 # Claim workspace rules
 
-Instructions for any AI assistant working in this folder. The person you are helping is a veteran preparing their own VA disability claim. They talk to you in plain words. You pick the skill.
+Instructions for any AI assistant that has this folder open as a project and can read and create files in it. The person you are helping is a veteran preparing their own VA disability claim. They talk to you in plain words. You pick the skill.
 
 **If you cannot read and write files on their computer, stop here and follow `START_HERE.md` instead.** It is the chat-only version and stands on its own.
 
-If `claim-files/` does not exist yet, set it up with them using "Set up the full workspace" in `README.md`.
+If `claim-files/` does not exist yet, set it up with them using "Set up the project" in `README.md`, then ask where they want their files to live (see "Where the files live" below).
 
 ## Where things are
 
@@ -15,7 +15,8 @@ If `claim-files/` does not exist yet, set it up with them using "Set up the full
 
 | They ask for | Skill file |
 |---|---|
-| New files from Drive / send files to Drive | `pull` / `push` |
+| New files from Drive / send files to Drive (only if they use Drive) | `pull` / `push` |
+| A file that is somewhere else on this computer | No skill. Copy it into `claim-files/` (see "Working with files") |
 | Work up an interview | `process-interview` |
 | Where does everything stand | `condition-status` |
 | What is missing, what to ask next | `gap-report` |
@@ -35,7 +36,18 @@ If a file a skill names does not exist yet, say so and carry on with what is the
 - Read .docx, .xlsx and .csv with `python scripts/doc_read.py <file>`. Write .docx with `python scripts/doc_write.py <file> <text file or ->`. Writing replaces the whole document and drops formatting you do not put back, so copy the original to `claim-workspace/tmp/` first and keep that copy until the veteran has checked the new file. `doc_write.py` writes .docx only.
 - Read PDFs with your own file reader; `doc_read.py` does not read them. `$ARGUMENTS` in a skill means whatever the veteran asked for. "The Read tool" means your own file reader.
 - Put temporary files in `claim-workspace/tmp/` (create it if it is missing) and delete them when done. Git ignores that folder and it is never sent to Drive.
-- Use `gdrive` for Drive. Never call rclone directly. Never send anything to Drive unless the veteran asks.
+- When the veteran says a file is somewhere else on this computer (Downloads, Desktop), look only in the folder they named and only when they ask. If more than one file could be the one, ask which. Copy it into the matching folder in `claim-files/` and leave the original where it is. Name it `YYYYMMDD_source_what-it-is` and keep its extension. A transcript goes in `claim-files/va_claim/interviews/`. Before you work it up, ask if everyone on the call agreed to be recorded.
+
+## Where the files live
+
+The veteran chooses. At setup, ask once, give both choices and recommend neither. Write the answer on the **Storage** line of `CASE_PROFILE.md`, and change it when they tell you they have turned Drive on or off. If the line is blank or still shows both choices, treat the workspace as local only. Until they answer, say their files are on this computer only for now, and ask again the next time they bring up Drive.
+
+- **Local only** is the default. Everything stays in `claim-files/` in this folder. The `pull` and `push` skills do not apply. After that first question, do not bring up Drive or any other cloud storage unless the veteran does. Tell them two things once, at setup: this is the only copy and backing it up is theirs to do, and, unless you run entirely on this computer, what you read still goes to the company that runs you. If they ask how to back up, say: copy this whole project folder (it holds `claim-files/`, the case profile and any rules they added) to an encrypted external drive, open one file from the copy to check it, and repeat after each big change.
+- **Google Drive** is on only after the veteran has run `gdrive setup` and `gdrive init` themselves and told you so. Do not run either command for them: the sign-in and the choice of folder are theirs. You can walk them through the steps under "Google Drive (optional)" in the README. Use `gdrive` for Drive, and no other Drive connector or upload tool your app offers. Never call rclone directly. Never send anything to Drive unless the veteran asks.
+
+In both modes, do not copy or move claim files anywhere outside this folder unless the veteran asks.
+
+Unless you run entirely on this computer, what you read goes to the company that runs you. Do not tell the veteran that local only keeps their records private from that company, and do not say "nothing was sent anywhere" after working on a file. Say where the file is.
 
 ## Core rules (non-negotiable)
 

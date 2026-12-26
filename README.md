@@ -1,7 +1,12 @@
 # VA claim workspace
 
-A template for building an honest VA disability claim by talking it through with
-an AI assistant, one round at a time.
+A project folder for building an honest VA disability claim with an AI
+assistant, one round at a time.
+
+You open this folder as a project in an AI tool that can read and create files
+on your computer. The rules, the skills and your records all sit in the folder,
+so the assistant picks up where you left off. Your files can stay on your
+computer only, or also sync to one Google Drive folder. You choose.
 
 This is a method first and a set of files second. It came out of one veteran
 working one real claim. Each round showed what was missing, and each correction
@@ -13,16 +18,90 @@ shows the whole method on one page.
 
 ## Start here
 
-**You don't need to install anything or know how to code.** Pick one:
+**You don't need to know how to code.** You talk to the assistant in plain words
+and it does the file work.
 
-| | What you need | Good for |
+### 1. Get an AI that works in a project folder
+
+You need an assistant that can open a folder on your computer, read the
+instructions in it and create files there. The folder carries an instruction
+file for each of the common ones:
+
+| Tool | What it reads on its own |
+|---|---|
+| [Claude Code](https://code.claude.com/docs/en/desktop-quickstart) (desktop app or terminal) | `CLAUDE.md`, the skills and the roles |
+| Claude Cowork (in the Claude desktop app) | `CLAUDE.md` |
+| Codex, GitHub Copilot and [other tools that read `AGENTS.md`](https://agents.md/) | `AGENTS.md` |
+| Gemini CLI | `GEMINI.md` |
+
+The three files hold the same rules: `AGENTS.md` is the real one and the other
+two point to it. With any other tool, tell it to read `AGENTS.md` first. The skills
+are plain text files, and `AGENTS.md` lists each one and where it is.
+
+This was built with Claude Code and has only been used with it so far, so expect
+to adjust with anything else. Claude Code needs a paid Claude plan. If you'd
+rather use the terminal but have never used one, here is a
+[beginner's guide](https://code.claude.com/docs/en/terminal-guide). Whatever you
+pick, check its privacy and training settings before you load records.
+
+A project on a chat website is not the same thing. It holds files you upload,
+but it can't open a folder on your computer or run the setup. If that is what
+you have, or you have no tool like this, use the
+[chat-only version](#no-project-tool-use-chat-only) further down.
+
+### 2. Download the folder
+
+On the [repository page](https://github.com/TheColtonWilliams/va-claim-workspace),
+click the green **Code** button, then **Download ZIP**, and unzip it. If you use
+GitHub, click **Use this template**, make your copy **Private**, then download
+that copy the same way. Don't fork it: a fork of a public repository is public.
+
+Put the folder somewhere private. A shared folder is the wrong place. So is a
+folder your computer copies to a cloud service on its own. Desktop and Documents
+may be set up that way (OneDrive on Windows, iCloud on a Mac), so check before
+you use them. Your home folder, the one named after your login, is usually a
+good spot.
+
+### 3. Open it as a project and let the assistant set it up
+
+Install [Python](https://www.python.org/downloads/) 3.11 or newer. The setup and
+the document tools need it. You won't use it yourself.
+
+Then open the folder in your AI tool. That means starting a session with this
+folder chosen as the one it works in: look for **Open folder**. Pick the folder
+that has `README.md` directly inside it. Unzipping sometimes puts it one level
+down.
+
+Then say:
+
+> Set this up for me using the README, then help me fill in my case profile.
+
+Your tool may ask before it runs each setup command. They are the ones listed
+under [Set up the project](#set-up-the-project). It makes your folders, a blank
+interview guide, a blank tracker and your case profile, then asks where you want
+your files to live.
+
+### 4. Decide where your files live
+
+| | On this computer only | Also on Google Drive |
 |---|---|---|
-| **1. Just chat** | Any AI chat, a free one is fine | Learning the method, a records checklist, interview questions, working one condition at a time |
-| **2. Full workspace** | An AI that can open a folder on your computer | Keeping all your files together and working the whole claim |
+| **Setup** | None. This is how it starts. | Install rclone and type two commands in a terminal ([below](#google-drive-optional)) |
+| **Your records are in** | `claim-files/` in this folder | `claim-files/`, plus the one Drive folder you pick |
+| **Good for** | Keeping your records out of cloud storage | Calls recorded on Google Meet, a second device, a copy off this computer |
+| **Backup** | Yours to make. Copy this whole project folder to an encrypted external drive, and again after each big change. | Drive holds a second copy of what you send |
 
-Start with 1. Move to 2 if you outgrow it.
+Start with this computer only if you aren't sure. You can add Drive later. Tell
+the assistant which one you picked and it writes it in your case profile.
 
-### Just chat, using free Gemini
+Either way, what the assistant reads goes to the company that runs it. Keeping
+files on your computer keeps them out of cloud storage. It does not keep them
+from the AI company. See [Know what leaves your computer](#stay-honest-and-stay-legal).
+
+### No project tool? Use chat only
+
+Any AI chat works, a free one included. It is good for learning the method, a
+records checklist, interview questions and working one condition at a time. Move
+to the project folder if you outgrow it.
 
 1. Open **[START_HERE.md](START_HERE.md)**. On a computer, click the copy icon
    (two squares) at the top right of the file, next to **Raw**. On a phone, tap
@@ -32,7 +111,9 @@ Start with 1. Move to 2 if you outgrow it.
 3. Answer its questions. When you stop, save the progress note it gives you.
    Next time, paste START_HERE again, then the note.
 
-ChatGPT, Claude and other chat apps work the same way.
+ChatGPT, Claude and other chat apps work the same way. If your chat app has
+projects or saved instructions, paste START_HERE there once so every chat in
+that project starts with it.
 
 You can also give Gemini this whole repository. On a computer, choose **Add
 file → More uploads → Import code**, enter
@@ -44,12 +125,11 @@ file → More uploads → Import code**, enter
 [what the AI company sees](START_HERE.md#what-the-ai-company-sees). You can get
 the plan, the checklist and the questions without sharing any records.
 
-> **AI assistants:** if someone sent you here to get started, open
-> [START_HERE.md](START_HERE.md)
+> **AI assistants:** if you can read and write files in this folder, follow
+> [AGENTS.md](AGENTS.md). If you can't, open [START_HERE.md](START_HERE.md)
 > ([plain text](https://raw.githubusercontent.com/TheColtonWilliams/va-claim-workspace/main/START_HERE.md)),
-> follow it, and begin with "Your first message". If you can't open it, say so and
-> ask them to paste it. If you can read and write files in this folder, follow
-> [AGENTS.md](AGENTS.md) instead.
+> follow it, and begin with "Your first message". If you can't open it, say so
+> and ask them to paste it.
 
 ### Your first week
 
@@ -61,7 +141,8 @@ the plan, the checklist and the questions without sharing any records.
 3. **Get your interview questions** from the AI and pick one body area.
 4. **Record one talk** with someone who knows you, 30 to 60 minutes. Get
    everyone's yes on the recording. Save the written transcript.
-5. **Work up one condition** from that talk, then check it in a new chat.
+5. **Work up one condition** from that talk, then have it checked by a fresh
+   assistant that did not write the draft.
 6. **Take the questions it couldn't answer** into your next talk.
 
 ## The method
@@ -93,7 +174,7 @@ Expect several rounds. The first one mostly shows you what you don't have.
 
 ### Make it yours as you go
 
-This part is for the full workspace (option 2). In a plain chat, START_HERE covers it.
+This part is for the project folder. In a plain chat, START_HERE covers it.
 
 - **Correct it out loud.** When it gets something wrong, say so, then tell it to
   add the correction to `AGENTS.md` as a rule. Most of the rules there started
@@ -107,42 +188,25 @@ This part is for the full workspace (option 2). In a plain chat, START_HERE cove
 
 ## What you say
 
-This part is for the full workspace (option 2). In a plain chat, START_HERE covers it.
+This part is for the project folder. In a plain chat, START_HERE covers it.
 
 It's a chat. You don't have to learn commands.
 
 | You say | What happens |
 |---|---|
-| "Anything new on Drive?" | New files come down. Nothing local is replaced. |
 | "Work up Tuesday's interview." | All four rounds, the source check, then questions for you |
 | "Where does everything stand?" | One table, every condition |
 | "What am I still missing?" | Gaps in order, with who to ask |
 | "Draft the statement for this condition." | A draft in your words, for you to correct |
 | "Write the short VA.gov description." | Under 400 characters, source-checked, for you to correct |
 | "What would these combine to?" | The combined rating, worked out three ways |
-| "Send it to Drive." | Shows you the list first |
+| "Anything new on Drive?" (Drive only) | New files come down. Nothing on your computer is replaced. |
+| "Send it to Drive." (Drive only) | Shows you the list first |
 
-## Set up the full workspace
+## Set up the project
 
-This keeps your files on your computer and lets the AI work from the folder. What
-it reads still goes to the AI company.
-
-1. **Download it.** On the
-   [repository page](https://github.com/TheColtonWilliams/va-claim-workspace),
-   click the green **Code** button, then **Download ZIP**. Unzip it somewhere
-   private, not a shared folder. If you use GitHub, click **Use this template**,
-   make your copy **Private**, then download that copy the same way. Don't fork
-   it: a fork of a public repository is public.
-2. **Get an AI that can open a folder.** This was built with
-   [Claude Code](https://code.claude.com/docs/en/desktop-quickstart), which has a
-   desktop app and needs a paid Claude account. Check its privacy and training
-   settings before you load records. If you'd rather use the terminal but have
-   never used one, here is a [beginner's guide](https://code.claude.com/docs/en/terminal-guide).
-3. **Install [Python](https://www.python.org/downloads/)** 3.11 or newer.
-4. **Open the folder in your AI and say:** "Set this up for me using the README,
-   then help me fill in my case profile."
-
-If you'd rather type the setup yourself, open a terminal in the folder.
+The assistant runs these commands for you in step 3 of [Start here](#start-here).
+To type them yourself, open a terminal in the folder.
 
 Mac or Linux:
 
@@ -161,10 +225,9 @@ py -m venv .venv
 .venv\Scripts\python scripts\init_workspace.py
 ```
 
-The last line makes your folders, a blank interview guide, a blank tracker and
-your case profile. It never replaces a file you already have.
+The last line makes the starter files. It never replaces a file you already have.
 
-Then:
+After setup, whether you or the assistant ran it:
 
 1. Fill in `claim-workspace/CASE_PROFILE.md`, especially **Personal constraints**.
 2. Save the text of [38 CFR Part 4](https://www.ecfr.gov/current/title-38/chapter-I/part-4)
@@ -177,28 +240,28 @@ Then:
 
 ### Google Drive (optional)
 
-Install [rclone](https://rclone.org/install/) first.
+Skip this to keep your files on your computer only. No file goes to Drive until
+you do both steps below. The assistant asks where your files should live once,
+at setup, and won't bring Drive up again unless you do.
+
+Install [rclone](https://rclone.org/install/) first. Then open a terminal in the
+folder and type these yourself. The assistant can tell you how to open one, but
+it won't run them for you: the sign-in and the choice of folder are yours. On
+Mac or Linux, type `source .venv/bin/activate` first.
 
 ```
 gdrive setup                              # connect your account through rclone
 gdrive init "<folder on your Drive>"      # the one folder it may touch
 ```
 
-`init` works once and then locks. Until you run it, every transfer is refused.
+`setup` opens rclone's own questions and a Google sign-in page. `init` works once
+and then locks. Until you run it, every transfer is refused.
 Syncing never deletes anything unless you add `--delete`. With it, a Drive file
 that has no copy on your computer goes to Drive trash. Nothing on your computer is
 deleted. On Windows, type `.venv\Scripts\gdrive` wherever this page
 says `gdrive`. Run the tests with `pip install -e ".[dev]" && pytest`.
 
-### Which AI
-
-- **Chat only, nothing installed:** use [START_HERE.md](START_HERE.md).
-- **Claude Code** loads the rules and skills on its own.
-- **Another tool that can open a folder:** point it at [AGENTS.md](AGENTS.md). It
-  lists every skill and where its file is. The skills are plain text.
-
-The full workspace has only been used with Claude Code so far, so expect to adjust
-with anything else.
+Then tell the assistant you use Drive, so it writes that in your case profile.
 
 ### Folders
 
@@ -212,6 +275,7 @@ claim-files/                 yours, never in git
 claim-workspace/             your case profile
 START_HERE.md                the chat-only version
 AGENTS.md                    the rules
+CLAUDE.md, GEMINI.md         pointers to AGENTS.md
 .claude/commands/            the skills
 .claude/agents/              the five roles
 ```
@@ -251,9 +315,12 @@ agree. Ask everyone, every time, and get the yes on the recording
 ([state guide](https://www.rcfp.org/reporters-recording-guide/)).
 
 **Know what leaves your computer.** Whatever your assistant reads goes to that
-AI company. Check its privacy and training settings before you load medical
-records. Drive holds a copy too. Keep Social Security numbers and DoD IDs out of
-chats where you can.
+AI company, even when your files stay on your computer. Check its privacy and
+training settings before you load medical records. If you turn on Drive, it
+holds a copy too. Your AI tool also keeps its own history of each session,
+outside this folder, so use a computer login that is yours alone. Keep Social Security numbers and DoD IDs out of chats where
+you can. This has not been tried with an AI model that runs entirely on your own
+computer.
 
 **Never load classified or controlled material.** That includes describing it
 out loud on a recording.
@@ -276,10 +343,11 @@ VA or any part of the U.S. government.
 
 | Part | Here? |
 |---|---|
+| Project folder with the rules, 15 skills and five roles | Yes |
 | Chat-only version for any AI | Yes |
-| The rules, 15 skills and five roles | Yes |
 | Interview guide, tracker, conditions list and case profile, all blank | Yes |
-| Drive tool limited to one folder | Yes |
+| Works with your files on your computer only | Yes |
+| Optional Drive sync limited to one folder | Yes |
 | Searchable database of every page | Not yet |
 | Automatic renaming of downloaded records | Not yet |
 | Saved list of confirmed facts | Not yet. Keep them in `Conditions.docx` for now |

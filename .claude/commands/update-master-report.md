@@ -171,4 +171,4 @@ This report is rebuilt repeatedly as new evidence develops. Every rebuild must:
 - **Update condition counts** in the Executive Summary to reflect the current state.
 - **Correct stale information** from prior reports (e.g., if a "not analyzed" flag existed but the condition is now analyzed, remove the flag and move the condition into the appropriate tier).
 
-Do not push to remote. The user will `/push` when ready.
+Leave the file in `./claim-files/`. Do not send it to Drive unless the user asks.

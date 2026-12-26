@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "va-claim-workspace"
 version = "0.1.0"
-description = "Chat-driven workspace for preparing your own VA disability claim"
+description = "Project folder for preparing your own VA disability claim with an AI assistant"
 requires-python = ">=3.11"
 authors = [{name = "TheColtonWilliams"}]
 license = {text = "Apache-2.0"}

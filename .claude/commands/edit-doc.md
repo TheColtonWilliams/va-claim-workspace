@@ -11,4 +11,4 @@ The user will provide instructions as: $ARGUMENTS
 5. Read the file back to confirm the changes: `source .venv/bin/activate && python scripts/doc_read.py <file_path>`
 6. Show the user a summary of what was changed.
 
-The file stays in `./claim-files/` — do not push to remote automatically. The user will `/push` when ready.
+Leave the file in `./claim-files/`. Do not send it to Drive unless the user asks.

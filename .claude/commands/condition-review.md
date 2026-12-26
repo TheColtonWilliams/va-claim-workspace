@@ -6,7 +6,7 @@ The user will provide: $ARGUMENTS — optional current VA.gov state (pasted cond
 
 - User has updated the VA.gov filing list and wants a fresh review
 - New medical evidence has been added and existing conditions need re-evaluation
-- Pre-submission audit before `/push` or actual VA.gov upload
+- Final check before the veteran files on VA.gov
 - User explicitly asks for a "thorough review" or "contrarian" pass across all conditions
 
 ## Rules from AGENTS.md
@@ -125,4 +125,4 @@ Display a summary to the user showing:
 - Top 3 blocking action items
 - Personal constraints flag at the top
 
-Do not push to remote. The user will `/push` when ready.
+Leave the file in `./claim-files/`. Do not send it to Drive unless the user asks.

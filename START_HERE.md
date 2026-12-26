@@ -3,6 +3,9 @@
 One file that lets any chat AI, including a free one, walk a veteran through
 this method. Nothing to install.
 
+This is the chat-only version. If your AI tool can open a folder on your
+computer, start with the [README](README.md#start-here) instead.
+
 **Veterans:** open a new chat, paste this whole page in and send it. The AI takes
 it from there. Before you type anything medical, read
 [What the AI company sees](#what-the-ai-company-sees).
@@ -225,8 +228,9 @@ You choose how far to go:
 - **Share a little.** Paste one condition at a time with names, dates of birth
   and ID numbers taken out.
 - **Share the files.** Use a tool and a plan whose privacy terms you have read and
-  accept. The [full workspace](README.md#set-up-the-full-workspace) is built for
-  this.
+  accept. The [project folder](README.md#start-here) is built for this. It stores
+  the files on your own computer, but what the assistant reads still goes to the
+  AI company.
 
 ---
 

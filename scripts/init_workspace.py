@@ -127,6 +127,8 @@ def main() -> None:
     for path in made:
         print(f"created {path.relative_to(ROOT)}")
     print("Workspace ready." if made else "Nothing to do: every starter file already exists.")
+    print("Your files are in claim-files/ on this computer. Nothing goes to Google Drive "
+          "unless you turn it on: see the README.")
 
 
 if __name__ == "__main__":

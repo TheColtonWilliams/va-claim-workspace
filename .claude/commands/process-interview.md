@@ -183,4 +183,4 @@ Save the full analysis as a new .docx document:
 
 Then display a summary table to the user showing each condition with: target rating, realistic rating, denial risk, and top action item. Under it, say how many source-check failures were found, fixed and cut, and list what was cut. Remind the user that the statement language is a draft: they read every sentence and correct it before signing.
 
-Do not push to remote. The user will `/push` when ready.
+Leave the file in `./claim-files/`. Do not send it to Drive unless the user asks.

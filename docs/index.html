@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim workspace field guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='2' width='10' height='28' rx='2' fill='%23FFC72C'/%3E%3C/svg%3E">
+<meta name="description" content="A one-page field guide to a method for preparing your own honest VA disability claim with an AI assistant: how to start, where records come from, the recorded interview loop, the four-round review with its source check, and the rules.">
+<link rel="canonical" href="https://thecoltonwilliams.github.io/va-claim-workspace/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claim workspace field guide">
+<meta property="og:description" content="A one-page field guide to a method for preparing your own honest VA disability claim with an AI assistant: how to start, where records come from, the recorded interview loop, the four-round review with its source check, and the rules.">
+<meta property="og:url" content="https://thecoltonwilliams.github.io/va-claim-workspace/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* ============================================================
+   Layout idea: one briefing sheet. Masthead, BLUF, then numbered
+   sections that each lead with a picture. Steel and ink carry
+   structure, sand carries warmth, gold marks the one thing to
+   look at in each view.
+   ============================================================ */
+:root{
+  /* surfaces + text (light: sand page, white cards, ink text) */
+  --bg-base:#FAF7F2;
+  --bg-surface:#FFFFFF;
+  --bg-muted:#F4F5F6;
+  --text-primary:#0B0B0D;
+  --text-secondary:#565A5E;
+  --text-muted:#696E73;
+  --border:#C7CACE;
+  --border-strong:#878D93;
+  /* accent: gold */
+  --accent:#FFC72C;
+  --accent-text:#8F6B00;
+  --accent-line:#B38600;
+  --on-accent:#0B0B0D;
+  /* diagram + you-and-assistant panel */
+  --line:#6E7378;
+  --op-fill:#0B0B0D;
+  --op-text:#FFFFFF;
+  --op-sub:#A9AEB3;
+  --op-accent:#FFC72C;
+  /* feedback (warning only, never decoration) */
+  --warn-bg:#FFF4D6;
+  --warn-ink:#806000;
+  --warn-edge:#E0A800;
+  /* links, texture, elevation */
+  --link:#2A2C2E;
+  --link-hover:#8F6B00;
+  --grid-line:rgba(11,11,13,.03);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --show-light:block;
+  --show-dark:none;
+
+  /* type */
+  --font-display:'Lexend', system-ui, sans-serif;
+  --font-body:'Lexend', system-ui, sans-serif;
+  --font-mono:'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --fs-xs:0.75rem; --fs-sm:0.875rem; --fs-base:1rem; --fs-lg:1.25rem;
+  --fs-xl:1.5625rem; --fs-2xl:1.9375rem; --fs-4xl:3.0625rem; --fs-5xl:3.8125rem;
+  /* shape */
+  --radius-sm:2px; --radius-md:4px; --radius-lg:8px; --radius-pill:9999px;
+  --grid-cell:48px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg-base:#0B0B0D; --bg-surface:#18191B; --bg-muted:#2A2C2E;
+    --text-primary:#F4F5F6; --text-secondary:#A9AEB3; --text-muted:#878D93;
+    --border:#3F4347; --border-strong:#6E7378;
+    --accent-text:#FFC72C; --accent-line:#FFC72C;
+    --line:#878D93; --op-fill:#2A2C2E;
+    --warn-bg:#2B2410; --warn-ink:#FFD75E; --warn-edge:#E0A800;
+    --link:#FFD75E; --link-hover:#FFC72C;
+    --grid-line:rgba(255,255,255,.025);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --show-light:none; --show-dark:block;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg-base:#0B0B0D; --bg-surface:#18191B; --bg-muted:#2A2C2E;
+  --text-primary:#F4F5F6; --text-secondary:#A9AEB3; --text-muted:#878D93;
+  --border:#3F4347; --border-strong:#6E7378;
+  --accent-text:#FFC72C; --accent-line:#FFC72C;
+  --line:#878D93; --op-fill:#2A2C2E;
+  --warn-bg:#2B2410; --warn-ink:#FFD75E; --warn-edge:#E0A800;
+  --link:#FFD75E; --link-hover:#FFC72C;
+  --grid-line:rgba(255,255,255,.025);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --show-light:none; --show-dark:block;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background-color:var(--bg-base);
+  background-image:
+    repeating-linear-gradient(0deg,  var(--grid-line) 0 1px, transparent 1px var(--grid-cell)),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px var(--grid-cell));
+  color:var(--text-primary);
+  font-family:var(--font-body);
+  font-size:var(--fs-base);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;letter-spacing:-.02em;margin:0;color:var(--text-primary);text-wrap:balance;}
+p{margin:0;}
+a{color:var(--link);text-decoration-thickness:2px;text-underline-offset:2px;}
+a:hover{color:var(--link-hover);}
+a:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px;border-radius:var(--radius-sm);}
+.fig-scroll:focus-visible{outline:3px solid var(--accent-text);outline-offset:4px;border-radius:var(--radius-sm);}
+code{font-family:var(--font-mono);font-size:.9em;}
+
+.sheet{max-width:1100px;margin:0 auto;padding:0 32px 96px;}
+.eyebrow{font-family:var(--font-mono);font-size:var(--fs-sm);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);}
+.g{color:var(--accent-text);}
+.meta{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);}
+
+/* ---- masthead ---- */
+.mast-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:36px 0 22px;border-bottom:1px solid var(--border);}
+.wordmark{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:800;font-size:var(--fs-lg);letter-spacing:-.02em;color:var(--text-primary);}
+.wm-mark{flex:none;width:12px;height:30px;background:var(--accent);border-radius:var(--radius-sm);}
+.doc-tag{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);text-align:right;line-height:1.5;}
+.mast-body{padding:36px 0 0;}
+.mast-body h1{font-size:var(--fs-5xl);font-weight:800;line-height:.98;margin:16px 0 18px;max-width:17ch;}
+.standfirst{font-size:var(--fs-lg);line-height:1.5;color:var(--text-secondary);max-width:58ch;}
+.chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;}
+.chips span{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.03em;color:var(--text-secondary);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 11px;font-variant-numeric:tabular-nums;}
+.chips b{color:var(--accent-text);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-right:7px;}
+
+/* ---- BLUF ---- */
+.bluf{background:var(--bg-surface);border:1px solid var(--border);border-left:8px solid var(--accent);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:26px 32px 28px;margin-top:36px;}
+.bluf .eyebrow{margin-bottom:12px;font-size:var(--fs-sm);line-height:1.5;}
+.bluf p{font-size:var(--fs-lg);line-height:1.55;max-width:66ch;}
+.bluf p + p{margin-top:12px;font-size:var(--fs-base);color:var(--text-secondary);}
+.bluf .eyebrow + p{font-size:var(--fs-lg);color:var(--text-primary);margin-top:0;}
+.bluf strong{font-weight:600;color:var(--text-primary);}
+.bluf code{color:var(--text-primary);}
+
+/* ---- sections ---- */
+.sec{margin-top:52px;}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:22px;}
+.sec-head .num{font-family:var(--font-mono);font-size:var(--fs-sm);font-weight:600;color:var(--accent-text);}
+.sec-head h2{font-size:var(--fs-2xl);font-weight:700;}
+.sec-head .lede{margin-left:auto;font-size:var(--fs-sm);color:var(--text-muted);}
+
+.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
+
+/* ---- figures ---- */
+figure{margin:0;}
+.fig{padding:26px 26px 18px;}
+.fig-scroll{overflow-x:auto;}
+.fig svg{display:block;width:100%;min-width:820px;height:auto;}
+figcaption{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.04em;color:var(--text-muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--border);line-height:1.6;}
+figcaption b{color:var(--accent-text);font-weight:600;}
+
+/* diagram marks, coloured from the theme tokens */
+.dg text{font-family:var(--font-body);fill:var(--text-primary);}
+.dg .box{fill:var(--bg-surface);stroke:var(--border-strong);stroke-width:1;}
+.dg .box-gold{fill:var(--bg-surface);stroke:var(--accent-line);stroke-width:1.5;}
+.dg .rule-gold{fill:var(--accent);}
+.dg .op{fill:var(--op-fill);}
+.dg .op-ttl{fill:var(--op-text);font-size:17px;font-weight:700;letter-spacing:-.01em;}
+.dg .op-ey{fill:var(--op-accent);font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;}
+.dg .op-sub{fill:var(--op-sub);font-family:var(--font-mono);font-size:11px;}
+.dg .ey{fill:var(--accent-text);font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;}
+.dg .ttl{font-size:15px;font-weight:700;letter-spacing:-.01em;}
+.dg .ttl-lg{font-size:17px;font-weight:700;letter-spacing:-.01em;}
+.dg .dsc{fill:var(--text-secondary);font-size:11px;}
+.dg .lbl{font-family:var(--font-mono);font-size:11px;font-weight:500;}
+.dg .lbl-gold{fill:var(--accent-text);font-family:var(--font-mono);font-size:11.5px;font-weight:600;}
+.dg .sub{fill:var(--text-muted);font-family:var(--font-mono);font-size:10.5px;}
+.dg .tag{fill:var(--text-muted);font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;}
+.dg .ln{stroke:var(--line);stroke-width:1.5;fill:none;}
+.dg .ln-gold{stroke:var(--accent-line);stroke-width:2.5;fill:none;}
+.dg .ln-dash{stroke:var(--line);stroke-width:1.5;fill:none;stroke-dasharray:6 5;}
+.dg .guide{stroke:var(--border);stroke-width:1;}
+.dg .tick{stroke:var(--border);stroke-width:1;stroke-dasharray:2 4;}
+.dg .mk{fill:var(--line);}
+.dg .mk-gold{fill:var(--accent-line);}
+.dg .dot{fill:var(--line);}
+.dg .dot-gold{fill:var(--accent-line);}
+.dg .dot-open{fill:var(--bg-surface);stroke:var(--line);stroke-width:1.5;}
+
+/* ---- session stepper ---- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+.step{position:relative;padding-right:18px;}
+.step::before{content:"";position:absolute;top:15px;left:40px;right:8px;height:2px;background:var(--border);}
+.step:last-child::before{display:none;}
+.step .n{position:relative;width:32px;height:32px;border-radius:var(--radius-pill);background:var(--accent);color:var(--on-accent);font-family:var(--font-mono);font-weight:600;font-size:var(--fs-sm);display:flex;align-items:center;justify-content:center;}
+.step h3{font-size:var(--fs-base);font-weight:600;letter-spacing:-.01em;margin:14px 0 8px;}
+.step code{display:block;font-size:11.5px;line-height:1.45;color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 8px;margin-bottom:8px;overflow-wrap:anywhere;}
+.step p{font-size:var(--fs-sm);color:var(--text-secondary);}
+.step .say{display:block;font-size:var(--fs-sm);line-height:1.4;font-style:italic;color:var(--accent-text);border-left:3px solid var(--accent);padding-left:10px;margin-bottom:8px;quotes:"\201C" "\201D";}
+.step .say.none{font-style:normal;color:var(--text-muted);border-left-color:var(--border);}
+.step p code{color:var(--text-primary);}
+
+/* ---- records: filename anatomy ---- */
+.anat{padding:20px 22px 18px;margin-top:16px;}
+.anat .k{font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);}
+.fname{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:14px 0 18px;font-family:var(--font-mono);}
+.seg{display:flex;flex-direction:column;gap:7px;}
+.seg b{font-weight:600;font-size:15px;line-height:1;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--bg-muted);color:var(--text-primary);white-space:nowrap;}
+.seg.key b{background:var(--accent);color:var(--on-accent);border-color:var(--accent-line);}
+.seg i{font-style:normal;font-family:var(--font-body);font-size:var(--fs-xs);line-height:1.35;color:var(--text-muted);max-width:17ch;}
+.fname .sep{font-size:15px;line-height:1;padding-top:11px;color:var(--text-muted);}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:14px;}
+.tagrow span{font-size:var(--fs-xs);color:var(--text-secondary);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 9px;}
+.tagrow b{font-family:var(--font-mono);font-weight:600;color:var(--text-primary);margin-right:7px;}
+
+/* ---- interview: ground rules ---- */
+.pull{font-family:var(--font-display);font-weight:700;font-size:var(--fs-2xl);line-height:1.2;letter-spacing:-.02em;max-width:30ch;margin:4px 0 20px;text-wrap:balance;}
+.hl{background:var(--accent);color:var(--on-accent);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;}
+.g4 .q-card h3{font-size:1.0625rem;line-height:1.25;}
+
+/* ---- interview: where questions come from ---- */
+.q-label{margin:22px 0 12px;}
+.q-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.q-card{padding:20px 22px;}
+.q-card .k{font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);}
+.q-card h3{font-size:var(--fs-lg);font-weight:700;margin:6px 0 8px;}
+.q-card p{font-size:var(--fs-sm);color:var(--text-secondary);}
+.q-card q{display:block;margin-top:10px;padding-left:12px;border-left:3px solid var(--accent);font-style:italic;color:var(--accent-text);font-size:var(--fs-sm);quotes:"\201C" "\201D";}
+.q-card code{color:var(--text-primary);}
+.q-card .fit{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.q-card .fit b{font-weight:600;color:var(--accent-text);}
+
+/* ---- command groups ---- */
+.note{background:var(--bg-surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius-md);padding:16px 20px;margin-bottom:16px;}
+.note .h{font-weight:600;}
+.note .d{font-size:var(--fs-sm);color:var(--text-secondary);margin-top:3px;max-width:86ch;}
+.note code{color:var(--text-primary);}
+.cmd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;}
+.cmd-card{padding:22px 24px 10px;display:flex;flex-direction:column;}
+.cmd-card h3{font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text);margin:0 0 4px;}
+.cmd-card h3 + ul{margin-bottom:14px;}
+.cmds{list-style:none;margin:0;padding:0;}
+.cmds li{padding:10px 0;border-top:1px solid var(--border);}
+.cmds .c{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--text-primary);}
+.cmds .c i{font-style:normal;font-weight:400;color:var(--text-muted);}
+.cmds .d{font-size:var(--fs-sm);color:var(--text-secondary);margin-top:2px;}
+.pips{display:inline-flex;gap:3px;}
+.pips span{width:6px;height:6px;border-radius:var(--radius-pill);background:var(--accent-line);}
+.legend{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--text-secondary);padding:12px 0 12px;border-top:1px solid var(--border);}
+
+/* ---- two-up: rules ---- */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;}
+.panel{padding:24px 26px;}
+.panel > h3{font-size:var(--fs-lg);font-weight:700;margin-bottom:4px;}
+.panel > .hint{font-size:var(--fs-sm);color:var(--text-muted);margin-bottom:20px;}
+.rung{margin-bottom:16px;}
+.rung-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.rung-top .name{font-weight:600;font-size:var(--fs-sm);}
+.rung-top .cost{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-muted);text-align:right;}
+.rung code{display:block;font-size:11.5px;color:var(--text-secondary);margin:2px 0 7px;overflow-wrap:anywhere;}
+.track{height:14px;background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;}
+.fill{display:block;height:100%;background:var(--line);}
+.fill.first{background:var(--accent);}
+.fill.last{background:var(--text-secondary);}
+.panel .note{font-size:var(--fs-sm);color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px;margin-top:20px;}
+
+.rules{position:relative;overflow:hidden;}
+.rules::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);}
+.rule-list{list-style:none;margin:0;padding:0;}
+.rule-list li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--border);}
+.rule-list li:first-child{border-top:0;padding-top:0;}
+.rule-list .rn{flex:none;font-family:var(--font-display);font-weight:800;font-size:var(--fs-2xl);line-height:1;letter-spacing:-.02em;color:var(--accent-text);font-variant-numeric:tabular-nums;width:1.3em;}
+.rule-list .h{font-weight:600;}
+.rule-list .d{font-size:var(--fs-sm);color:var(--text-secondary);margin-top:3px;}
+
+/* ---- cautions ---- */
+.wires{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.wire{display:flex;gap:12px;padding:16px 18px;border-radius:var(--radius-md);border:1px solid var(--border);border-left:4px solid var(--warn-edge);background:var(--warn-bg);}
+.wire svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--warn-ink);}
+.wire .h{font-weight:600;}
+.wire .d{font-size:var(--fs-sm);color:var(--text-secondary);margin-top:3px;}
+.wire code{color:var(--text-primary);}
+
+/* ---- footer ---- */
+footer.foot{margin-top:56px;padding-top:22px;border-top:2px solid var(--accent);}
+.sources ol{list-style:none;counter-reset:src;padding:0;margin:12px 0 0;}
+.sources li{counter-increment:src;position:relative;padding-left:2rem;margin-bottom:8px;font-size:var(--fs-sm);line-height:1.4;color:var(--text-secondary);overflow-wrap:anywhere;}
+.sources li::before{content:counter(src)".";position:absolute;left:0;font-weight:600;color:var(--accent-text);}
+.sign{margin-top:26px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.get{font-size:var(--fs-base);margin-top:10px;overflow-wrap:anywhere;}
+.crisis{font-size:var(--fs-sm);color:var(--text-secondary);max-width:52ch;}
+.crisis strong{color:var(--text-primary);}
+.disc{font-style:italic;font-size:var(--fs-sm);color:var(--text-muted);max-width:60ch;}
+
+@media (max-width:900px){
+  .cmd-grid,.two,.wires,.q-grid{grid-template-columns:minmax(0,1fr);}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .steps{grid-template-columns:minmax(0,1fr);gap:20px;}
+  .step{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:16px;padding-right:0;}
+  .step::before{top:36px;bottom:-16px;left:15px;right:auto;width:2px;height:auto;}
+  .step .n{grid-row:1 / span 3;}
+  .step h3{margin:5px 0 8px;}
+  .sec-head .lede{margin-left:0;flex-basis:100%;}
+  .sec-head h2{flex:1 1 0;min-width:0;}
+}
+@media screen and (max-width:940px){
+  .fig svg{min-width:1000px;}
+  .fig::before{content:"Swipe the diagram sideways to see all of it \2192";display:block;font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.04em;color:var(--text-muted);margin-bottom:12px;}
+}
+@media (max-width:640px){
+  .sheet{padding:0 18px 72px;}
+  .g4{grid-template-columns:minmax(0,1fr);}
+  .pull{font-size:var(--fs-xl);}
+  .doc-tag{font-size:10px;}
+  .mast-body h1{font-size:var(--fs-4xl);}
+  .bluf{padding:22px 20px 24px;}
+  .fig{padding:18px 16px 14px;}
+}
+@media (prefers-reduced-motion:no-preference){
+  a{transition:color .14s ease;}
+}
+@page{size:letter portrait;margin:12mm 14mm;}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  .sheet{padding:0;max-width:none;}
+  .fig-scroll{overflow:visible;}
+  .fig svg{min-width:0;}
+  .card,.bluf,.wire,.step,.note,.sec-head,.pull{break-inside:avoid;}
+  .sec-head,.q-label,.pull{break-after:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="mast-bar">
+      <div class="wordmark"><span class="wm-mark" aria-hidden="true"></span><span>VA claim workspace</span></div>
+      <div class="doc-tag">Field guide<br>For first-time users</div>
+    </div>
+    <div class="mast-body">
+      <p class="eyebrow">Field guide · VA claim workspace</p>
+      <h1>How the claim workspace <span class="g">works</span>.</h1>
+      <p class="standfirst">A method for preparing your own VA disability claim with an AI assistant. You gather records, talk it through on a recorded call, and the assistant tests every line before you sign.</p>
+      <div class="chips">
+        <span><b>Start</b>open the folder as a project in your AI tool</span>
+        <span><b>Files</b>on your computer, Drive optional</span>
+        <span><b>Check</b>free accredited help before you file</span>
+        <span><b>Updated</b>2026-12-26</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <div class="bluf">
+    <p class="eyebrow">Bottom Line Up Front</p>
+    <p>The goal is an <strong>honest record</strong> of your service and how it affects you now, organized so the VA employee who rates the claim can follow it. The statement is built ahead of time from your recorded sessions and your records, so you never need a script. After you file, VA may schedule an exam (a compensation and pension exam, often called a C&amp;P exam). At that exam, say truthfully how you feel that day. If you need a detail, point to your file or ask for a minute to review your prepared statement.</p>
+    <p>You get there by talking. You sit down on a recorded call with <strong>someone who knows you</strong> and work through the questions. The transcript becomes the raw material for your personal statements, your exam reference and the history a provider needs to form their own opinion.</p>
+    <p>The assistant <strong>tests both sides</strong> of each condition before it hands you a draft, and a separate checker traces every line back to something you said or a record. You read every sentence and you file it yourself. Whatever the AI reads goes to the company that runs it, so check its privacy settings first.</p>
+  </div>
+
+  <!-- 01 TWO WAYS IN -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>Two ways in</h2><span class="lede">Built for a project folder. If a chat is all you have, the chat-only way works too.</span></div>
+    <div class="two">
+      <div class="card q-card">
+        <div class="k">An AI tool that can open a folder on your computer</div>
+        <h3>Project folder</h3>
+        <p><a href="https://github.com/TheColtonWilliams/va-claim-workspace">Download the folder</a> (green Code button, then Download ZIP) and unzip it. Install Python, a free program the setup needs. Then open the folder as a project in your AI tool and ask it to set things up. The assistant reads the rules file, picks a skill from what you ask, creates your files in the folder and works the whole claim. Built with Claude Code, which needs a paid Claude plan, and only used with it so far. Claude Cowork, Codex, Gemini CLI and similar tools read the same plain-text rules, so expect to adjust.</p>
+        <p class="fit"><b>Good for</b> keeping every file together and working the whole claim.</p>
+      </div>
+      <div class="card q-card">
+        <div class="k">Any AI chat · a free one is fine</div>
+        <h3>Chat only</h3>
+        <p>Copy the page called <a href="https://github.com/TheColtonWilliams/va-claim-workspace/blob/main/START_HERE.md"><code>START_HERE.md</code></a> from the template on GitHub, paste it into a new chat and answer its questions. It gives you a plan, a records checklist and interview questions, then works one condition at a time. When you stop, it hands you a progress note to save. Next time, start a new chat and paste <code>START_HERE.md</code> again, then the note.</p>
+        <p class="fit"><b>Good for</b> learning the method. Nothing to install.</p>
+      </div>
+    </div>
+    <div class="note" role="note" style="margin:16px 0 0">
+      <p class="h">Where your files live.</p>
+      <p class="d">On your computer only, unless you turn on Google Drive. Local is how the folder starts and needs no setup. It is the only copy, so backing it up is yours to do. Drive adds a second copy in the one folder you pick. Either way, what the assistant reads goes to the company that runs it.</p>
+    </div>
+  </section>
+
+  <!-- 02 MAP -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>The map</h2><span class="lede">The project folder. Four things, one chat.</span></div>
+    <figure class="card fig">
+      <div class="fig-scroll" tabindex="0" role="group" aria-label="Diagram. Scrolls sideways on a narrow screen.">
+        <svg class="dg" viewBox="0 0 1120 404" role="img" aria-label="Map of the project folder. You and your AI assistant read the rules file first, read and edit the working folder on your computer, and read your case profile. An optional Google Drive folder exchanges files with the working folder: new files come down on pull, and your changes go up only on push.">
+          <defs>
+            <marker id="m-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+            <marker id="m-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="mk-gold" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <!-- you and your assistant -->
+          <rect class="op" x="330" y="14" width="460" height="80" rx="8"/>
+          <text class="op-ey" x="350" y="42">YOU, IN A CHAT</text>
+          <text class="op-ttl" x="350" y="70">You + your AI assistant</text>
+          <text class="op-sub" x="770" y="48" text-anchor="end">15 skills</text>
+          <text class="op-sub" x="770" y="68" text-anchor="end">5 roles</text>
+
+          <!-- to working folder -->
+          <line class="ln" x1="410" y1="94" x2="410" y2="258" marker-end="url(#m-steel)"/>
+          <text class="lbl" x="424" y="172">reads, edits, drafts</text>
+          <text class="sub" x="424" y="189">ordinary files you can open</text>
+
+          <!-- to rules: the accent -->
+          <line class="ln-gold" x1="710" y1="99" x2="710" y2="257" marker-end="url(#m-gold)"/>
+          <text class="lbl-gold" x="726" y="172">rules first</text>
+          <text class="sub" x="726" y="189">every skill follows them</text>
+
+          <!-- to case profile -->
+          <path class="ln" d="M790 54 H1010 V258" marker-end="url(#m-steel)"/>
+          <text class="lbl" x="900" y="44" text-anchor="middle">reads next</text>
+          <text class="sub" x="900" y="73" text-anchor="middle">you fill it in</text>
+
+          <!-- stores -->
+          <rect class="box" x="10" y="262" width="200" height="106" rx="8"/>
+          <text class="ey" x="26" y="287">GOOGLE DRIVE · OPTIONAL</text>
+          <text class="ttl" x="26" y="311">Your Drive folder</text>
+          <text class="dsc" x="26" y="333">Off until you turn it on.</text>
+          <text class="dsc" x="26" y="349">Sync is locked to it.</text>
+
+          <rect class="box" x="310" y="262" width="200" height="106" rx="8"/>
+          <text class="ey" x="326" y="287">claim-files/</text>
+          <text class="ttl" x="326" y="311">Working folder</text>
+          <text class="dsc" x="326" y="333">Records, transcripts and</text>
+          <text class="dsc" x="326" y="349">drafts. On your computer.</text>
+
+          <rect class="box-gold" x="610" y="262" width="200" height="106" rx="8"/>
+          <text class="ey" x="626" y="287">AGENTS.md</text>
+          <text class="ttl" x="626" y="311">Rules file</text>
+          <text class="dsc" x="626" y="333">Read when a session starts.</text>
+          <text class="dsc" x="626" y="349">Corrections become rules.</text>
+
+          <rect class="box" x="910" y="262" width="200" height="106" rx="8"/>
+          <text class="ey" x="926" y="287">CASE_PROFILE.md</text>
+          <text class="ttl" x="926" y="311">Case profile</text>
+          <text class="dsc" x="926" y="333">Service, conditions and</text>
+          <text class="dsc" x="926" y="349">personal constraints.</text>
+
+          <!-- drive and working folder -->
+          <line class="ln" x1="214" y1="298" x2="306" y2="298" marker-end="url(#m-steel)"/>
+          <text class="lbl" x="260" y="289" text-anchor="middle">pull</text>
+          <line class="ln" x1="306" y1="334" x2="214" y2="334" marker-end="url(#m-steel)"/>
+          <text class="lbl" x="260" y="352" text-anchor="middle">push</text>
+
+          <!-- where each one lives -->
+          <text class="tag" x="110" y="392" text-anchor="middle">OPTIONAL · BACKUP</text>
+          <text class="tag" x="410" y="392" text-anchor="middle">YOUR COPY WINS · NEVER IN GIT</text>
+          <text class="tag" x="710" y="392" text-anchor="middle">PLAIN TEXT · YOURS TO EDIT</text>
+          <text class="tag" x="1010" y="392" text-anchor="middle">YOURS · NEVER IN GIT</text>
+        </svg>
+      </div>
+      <figcaption><b>Fig. 1</b> · A pull brings down only the files you don't have yet. It never deletes anything on your computer, and it replaces a file there only after you say yes. Nothing goes up until you ask for a push, and a push shows you the list first. Drive is optional: the folder works without it. “Never in git” means those files are left out if you share or publish your copy of the folder. The assistant still reads them.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 03 RECORDS IN -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>What goes in</h2><span class="lede">Three kinds of source, two folders, one naming pattern.</span></div>
+    <figure class="card fig">
+      <div class="fig-scroll" tabindex="0" role="group" aria-label="Diagram. Scrolls sideways on a narrow screen.">
+        <svg class="dg" viewBox="0 0 1120 410" role="img" aria-label="Where records come from and where they go. Military and VA health records and civilian provider records both go in the medical records folder, in a military subfolder and a civilian subfolder. Service records go in the military records folder. You name every file to one pattern. The assistant reads it and cites the file and page when it uses one.">
+          <defs>
+            <marker id="s-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <!-- sources -->
+          <rect class="box" x="4" y="8" width="290" height="116" rx="8"/>
+          <text class="ey" x="20" y="33">MEDICAL · MILITARY</text>
+          <text class="ttl" x="20" y="57">Military and VA health</text>
+          <text class="dsc" x="20" y="79">Periodic and deployment health</text>
+          <text class="dsc" x="20" y="95">assessments, the MHS GENESIS patient</text>
+          <text class="dsc" x="20" y="111">portal, VA.gov medical records.</text>
+
+          <rect class="box" x="4" y="146" width="290" height="116" rx="8"/>
+          <text class="ey" x="20" y="171">MEDICAL · CIVILIAN</text>
+          <text class="ttl" x="20" y="195">Civilian providers</text>
+          <text class="dsc" x="20" y="217">Clinic records, specialist studies</text>
+          <text class="dsc" x="20" y="233">and imaging reports from outside</text>
+          <text class="dsc" x="20" y="249">the military system.</text>
+
+          <rect class="box" x="4" y="284" width="290" height="116" rx="8"/>
+          <text class="ey" x="20" y="309">SERVICE RECORDS</text>
+          <text class="ttl" x="20" y="333">Your personnel file</text>
+          <text class="dsc" x="20" y="355">From your branch's records portal or</text>
+          <text class="dsc" x="20" y="371">the National Archives: DD 214s,</text>
+          <text class="dsc" x="20" y="387">orders, evaluations and awards.</text>
+
+          <!-- folders -->
+          <rect class="box-gold" x="414" y="60" width="290" height="150" rx="8"/>
+          <text class="ey" x="430" y="85">medical_records/</text>
+          <text class="ttl" x="430" y="109">One medical folder</text>
+          <text class="dsc" x="430" y="131">Two subfolders keep the sides apart.</text>
+          <text class="dsc" x="430" y="147">Each filename says who produced</text>
+          <text class="dsc" x="430" y="163">the record.</text>
+          <text class="sub" x="430" y="187">military/ · civilian/</text>
+
+          <rect class="box" x="414" y="284" width="290" height="116" rx="8"/>
+          <text class="ey" x="430" y="309">military_records/</text>
+          <text class="ttl" x="430" y="333">Service records</text>
+          <text class="dsc" x="430" y="355">DD 214s, orders, evaluations and</text>
+          <text class="dsc" x="430" y="371">awards, named the same way so they</text>
+          <text class="dsc" x="430" y="387">sort by date.</text>
+
+          <!-- what happens next -->
+          <rect class="box" x="826" y="8" width="290" height="116" rx="8"/>
+          <text class="ey" x="842" y="33">1 · NAME</text>
+          <text class="ttl" x="842" y="57">You name it to one pattern</text>
+          <text class="dsc" x="842" y="79">The date, who produced it and what</text>
+          <text class="dsc" x="842" y="95">it is. The files then sort by date</text>
+          <text class="dsc" x="842" y="111">on their own.</text>
+
+          <rect class="box" x="826" y="146" width="290" height="116" rx="8"/>
+          <text class="ey" x="842" y="171">2 · READ</text>
+          <text class="ttl" x="842" y="195">Read by the assistant</text>
+          <text class="dsc" x="842" y="217">It opens the records for the</text>
+          <text class="dsc" x="842" y="233">condition you are working on and</text>
+          <text class="dsc" x="842" y="249">notes what each one shows.</text>
+
+          <rect class="box" x="826" y="284" width="290" height="116" rx="8"/>
+          <text class="ey" x="842" y="309">3 · USE</text>
+          <text class="ttl" x="842" y="333">Cited and tracked</text>
+          <text class="dsc" x="842" y="355">Every use cites the file, date and</text>
+          <text class="dsc" x="842" y="371">page. The gap-report skill lists</text>
+          <text class="dsc" x="842" y="387">what each condition still needs.</text>
+
+          <!-- sources to folders -->
+          <path class="ln" d="M294 66 H354 V108 H410" marker-end="url(#s-steel)"/>
+          <path class="ln" d="M294 204 H354 V162 H410" marker-end="url(#s-steel)"/>
+          <line class="ln" x1="294" y1="342" x2="410" y2="342" marker-end="url(#s-steel)"/>
+
+          <!-- folders to next steps -->
+          <path class="ln" d="M704 342 H764 V135"/>
+          <path class="ln" d="M704 135 H764 V66 H822" marker-end="url(#s-steel)"/>
+          <line class="ln" x1="971" y1="124" x2="971" y2="142" marker-end="url(#s-steel)"/>
+          <line class="ln" x1="971" y1="262" x2="971" y2="280" marker-end="url(#s-steel)"/>
+        </svg>
+      </div>
+      <figcaption><b>Fig. 2</b> · The usual sources. Records can take a while to arrive, so ask early. A third folder, <code>reference/</code>, holds the interview guide, the rating criteria you looked up and any published exposure reports.</figcaption>
+    </figure>
+
+    <div class="card anat">
+      <p class="k">Name every record file the same way</p>
+      <div class="fname" role="group" aria-label="Filename pattern: date, source, what it is, extension">
+        <span class="seg"><b>YYYYMMDD</b><i>the date as year, month, day, so files sort in order</i></span>
+        <span class="sep">_</span>
+        <span class="seg key"><b>source</b><i>who produced it</i></span>
+        <span class="sep">_</span>
+        <span class="seg"><b>what-it-is</b><i>a few plain words</i></span>
+        <span class="seg"><b>.pdf</b></span>
+      </div>
+      <div class="tagrow">
+        <span><b>Example</b>20240315_clinic_visit-notes.pdf</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SESSION -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>A normal session</h2><span class="lede">Five things you might say. The assistant picks the skill.</span></div>
+    <ol class="steps">
+      <li class="step">
+        <span class="n">01</span>
+        <h3>Add what's new</h3>
+        <q class="say">Last night's transcript is in my Downloads folder.</q>
+        <p>It copies the file into the right folder. With Drive on, ask what is new on Drive and it brings down the files you don't have.</p>
+      </li>
+      <li class="step">
+        <span class="n">02</span>
+        <h3>Work the interview</h3>
+        <q class="say">Work up Tuesday's interview.</q>
+        <p>All four rounds, the source check, then the questions it could not answer.</p>
+      </li>
+      <li class="step">
+        <span class="n">03</span>
+        <h3>Find the gaps</h3>
+        <q class="say">What am I still missing?</q>
+        <p>Gaps in order, with who to ask. Take them into your next talk.</p>
+      </li>
+      <li class="step">
+        <span class="n">04</span>
+        <h3>Draft</h3>
+        <q class="say">Draft the statement for this condition.</q>
+        <p>A draft in your words, built from your sessions and records, for you to correct.</p>
+      </li>
+      <li class="step">
+        <span class="n">05</span>
+        <h3>Keep a copy</h3>
+        <q class="say">Send it to Drive.</q>
+        <p>Only with Drive on. It shows you the list first, and files go up when you say so. Local only? Back the folder up yourself.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 05 INTERVIEW LOOP -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">05</span><h2>The interview loop</h2><span class="lede">Questions out, answers in, gaps back around.</span></div>
+    <p class="pull">Keep it <span class="hl">true</span>. The recording is only worth something if what you say on it is true.</p>
+    <div class="g4">
+      <div class="card q-card">
+        <div class="k">Who</div>
+        <h3>Bring someone who knows you.</h3>
+        <p>A spouse, a friend or someone you served with. They ask the questions and remember what you left out.</p>
+      </div>
+      <div class="card q-card">
+        <div class="k">How</div>
+        <h3>Record the call.</h3>
+        <p>Get a yes from everyone on the call first. Turn on the transcript, not only the meeting app's AI notes. Those notes are a summary, not your words.</p>
+      </div>
+      <div class="card q-card">
+        <div class="k">Tone</div>
+        <h3>Say it straight.</h3>
+        <p>Don't inflate it and don't play it down. Give the real frequency, the real bad day and the real workaround. If you don't know, say so. That becomes a record to look for.</p>
+      </div>
+      <div class="card q-card">
+        <div class="k">What it builds</div>
+        <h3>A documented history.</h3>
+        <p>Draft statements in your own words, a one-page exam reference for each condition, and the history a provider needs to form their own medical opinion.</p>
+      </div>
+    </div>
+    <figure class="card fig">
+      <div class="fig-scroll" tabindex="0" role="group" aria-label="Diagram. Scrolls sideways on a narrow screen.">
+        <svg class="dg" viewBox="0 0 1120 378" role="img" aria-label="The interview loop. Questions live in the interview guide. You answer them out loud on a recorded call with someone who knows you. The transcript is saved in the interviews folder and the process-interview skill analyzes it. Whatever the analysis could not answer becomes the next session's questions. Short follow-ups are asked in chat, you answer them, the statement is drafted from your answers, and a source check runs before you sign.">
+          <defs>
+            <marker id="i-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <!-- main lane -->
+          <rect class="box" x="4" y="8" width="242" height="162" rx="8"/>
+          <text class="ey" x="20" y="34">1 · QUESTIONS</text>
+          <text class="ttl-lg" x="20" y="62">Interview guide</text>
+          <text class="dsc" x="20" y="86">The same core questions for</text>
+          <text class="dsc" x="20" y="102">every condition, one body area</text>
+          <text class="dsc" x="20" y="118">per session. Open questions from</text>
+          <text class="dsc" x="20" y="134">the last round go at the end.</text>
+          <text class="sub" x="20" y="157">Interview_Guide.docx</text>
+
+          <rect class="box-gold" x="294" y="8" width="242" height="162" rx="8"/>
+          <rect class="rule-gold" x="302" y="8" width="226" height="3"/>
+          <text class="ey" x="310" y="34">2 · YOU ANSWER</text>
+          <text class="ttl-lg" x="310" y="62">Recorded session</text>
+          <text class="dsc" x="310" y="86">You and someone who knows you</text>
+          <text class="dsc" x="310" y="102">talk it through on a recorded</text>
+          <text class="dsc" x="310" y="118">call. Any tool that records and</text>
+          <text class="dsc" x="310" y="134">writes a transcript will do.</text>
+          <text class="sub" x="310" y="157">out loud, in your own words</text>
+
+          <rect class="box" x="584" y="8" width="242" height="162" rx="8"/>
+          <text class="ey" x="600" y="34">3 · TRANSCRIPT</text>
+          <text class="ttl-lg" x="600" y="62">Saved to interviews/</text>
+          <text class="dsc" x="600" y="86">Save the written transcript in</text>
+          <text class="dsc" x="600" y="102">the interviews folder. It is the</text>
+          <text class="dsc" x="600" y="118">source for what you said.</text>
+          <text class="sub" x="600" y="157">va_claim/interviews/</text>
+
+          <rect class="box" x="874" y="8" width="242" height="162" rx="8"/>
+          <text class="ey" x="890" y="34">4 · ANALYSIS</text>
+          <text class="ttl-lg" x="890" y="62">process-interview</text>
+          <text class="dsc" x="890" y="86">Four rounds per condition, then</text>
+          <text class="dsc" x="890" y="102">a source check. Out come draft</text>
+          <text class="dsc" x="890" y="118">wording, evidence to get and</text>
+          <text class="dsc" x="890" y="134">the questions still open.</text>
+          <text class="sub" x="890" y="157">…_ANALYSIS.docx</text>
+
+          <line class="ln" x1="252" y1="89" x2="288" y2="89" marker-end="url(#i-steel)"/>
+          <line class="ln" x1="542" y1="89" x2="578" y2="89" marker-end="url(#i-steel)"/>
+          <line class="ln" x1="832" y1="89" x2="868" y2="89" marker-end="url(#i-steel)"/>
+
+          <!-- the loop back -->
+          <path class="ln" d="M935 170 V208 H125 V175" marker-end="url(#i-steel)"/>
+          <text class="lbl" x="530" y="199" text-anchor="middle">what the analysis couldn't answer goes into the next session</text>
+
+          <!-- short lane: follow-ups answered in chat -->
+          <line class="ln" x1="1055" y1="170" x2="1055" y2="245" marker-end="url(#i-steel)"/>
+          <text class="sub" x="1045" y="233" text-anchor="end">short follow-ups</text>
+
+          <rect class="box" x="874" y="250" width="242" height="118" rx="8"/>
+          <text class="ey" x="890" y="275">OPEN QUESTIONS</text>
+          <text class="ttl" x="890" y="299">Questions for you</text>
+          <text class="dsc" x="890" y="321">Short ones don't need a session.</text>
+          <text class="dsc" x="890" y="337">The assistant asks. It never</text>
+          <text class="dsc" x="890" y="353">fills in a reason for you.</text>
+
+          <rect class="box-gold" x="584" y="250" width="242" height="118" rx="8"/>
+          <rect class="rule-gold" x="592" y="250" width="226" height="3"/>
+          <text class="ey" x="600" y="275">YOU ANSWER</text>
+          <text class="ttl" x="600" y="299">Reply in chat</text>
+          <text class="dsc" x="600" y="321">Plain words, any time. Your</text>
+          <text class="dsc" x="600" y="337">answer is used as you said it,</text>
+          <text class="dsc" x="600" y="353">the "maybe" included.</text>
+
+          <rect class="box" x="294" y="250" width="242" height="118" rx="8"/>
+          <text class="ey" x="310" y="275">DRAFT</text>
+          <text class="ttl" x="310" y="299">Statement</text>
+          <text class="dsc" x="310" y="321">draft-statement writes from</text>
+          <text class="dsc" x="310" y="337">your answers and your records,</text>
+          <text class="dsc" x="310" y="353">nothing else.</text>
+
+          <rect class="box" x="4" y="250" width="242" height="118" rx="8"/>
+          <text class="ey" x="20" y="275">BEFORE YOU SIGN</text>
+          <text class="ttl" x="20" y="299">Source check</text>
+          <text class="dsc" x="20" y="321">A fresh checker traces every</text>
+          <text class="dsc" x="20" y="337">line to your words or a record.</text>
+          <text class="dsc" x="20" y="353">Then you read it all yourself.</text>
+
+          <line class="ln" x1="868" y1="309" x2="832" y2="309" marker-end="url(#i-steel)"/>
+          <line class="ln" x1="578" y1="309" x2="542" y2="309" marker-end="url(#i-steel)"/>
+          <line class="ln" x1="288" y1="309" x2="252" y2="309" marker-end="url(#i-steel)"/>
+        </svg>
+      </div>
+      <figcaption><b>Fig. 3</b> · Gold boxes are the two places you answer: out loud on a recorded call, or in chat for short follow-ups. In a plain chat the same loop runs by hand. You paste the transcript, and you open a new chat for the check.</figcaption>
+    </figure>
+
+    <p class="eyebrow q-label">Where the questions come from</p>
+    <div class="q-grid">
+      <div class="card q-card">
+        <div class="k">Guide · first session</div>
+        <h3>Your service</h3>
+        <p>Where you were stationed or deployed, what a normal day looked like, what you were around, and who was there and would remember.</p>
+      </div>
+      <div class="card q-card">
+        <div class="k">Guide · every condition</div>
+        <h3>The core questions</h3>
+        <p>When it started, what it was like then and now, good days and bad days, what sets it off, what you've stopped doing, and what treatment you've had.</p>
+        <q>What does a bad day look like? How often do those happen?</q>
+      </div>
+      <div class="card q-card">
+        <div class="k">After every analysis</div>
+        <h3>Follow-ups</h3>
+        <p>The synthesis lists what the transcript did not answer. The skeptic lists what a VA examiner is likely to cover. The <code>gap-report</code> skill lists what is still missing and who to ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 FOUR ROUNDS -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">06</span><h2>How it tests itself</h2><span class="lede">Four rounds, then a check by a fresh assistant that did not write it.</span></div>
+    <figure class="card fig">
+      <div class="fig-scroll" tabindex="0" role="group" aria-label="Diagram. Scrolls sideways on a narrow screen.">
+        <svg class="dg" viewBox="0 0 1120 336" role="img" aria-label="Four rounds in order: advocate, skeptic, rebuttal, synthesis. The position starts with the case as the advocate built it, drops with the skeptic, recovers in the rebuttal and settles in synthesis. Without the rebuttal the position stays near the skeptic's low point.">
+          <defs>
+            <marker id="r-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <!-- round cards -->
+          <rect class="box" x="4" y="8" width="242" height="138" rx="8"/>
+          <text class="ey" x="20" y="34">ROUND 1</text>
+          <text class="ttl-lg" x="20" y="62">Advocate</text>
+          <text class="dsc" x="20" y="88">Builds the strongest true case,</text>
+          <text class="dsc" x="20" y="105">at the rating level the evidence</text>
+          <text class="dsc" x="20" y="122">supports.</text>
+
+          <rect class="box" x="294" y="8" width="242" height="138" rx="8"/>
+          <text class="ey" x="310" y="34">ROUND 2</text>
+          <text class="ttl-lg" x="310" y="62">Skeptic</text>
+          <text class="dsc" x="310" y="88">Reads it like a careful rater and</text>
+          <text class="dsc" x="310" y="105">lists every gap or conflict an</text>
+          <text class="dsc" x="310" y="122">examiner would question.</text>
+
+          <rect class="box-gold" x="584" y="8" width="242" height="138" rx="8"/>
+          <rect class="rule-gold" x="592" y="8" width="226" height="3"/>
+          <text class="ey" x="600" y="34">ROUND 3</text>
+          <text class="ey" x="810" y="34" text-anchor="end">NEVER SKIPPED</text>
+          <text class="ttl-lg" x="600" y="62">Rebuttal</text>
+          <text class="dsc" x="600" y="88">Answers each point from the</text>
+          <text class="dsc" x="600" y="105">evidence, admits real gaps and</text>
+          <text class="dsc" x="600" y="122">restores what was cut unfairly.</text>
+
+          <rect class="box" x="874" y="8" width="242" height="138" rx="8"/>
+          <text class="ey" x="890" y="34">ROUND 4</text>
+          <text class="ttl-lg" x="890" y="62">Synthesis</text>
+          <text class="dsc" x="890" y="88">Merges all three rounds into</text>
+          <text class="dsc" x="890" y="105">the final position. The default</text>
+          <text class="dsc" x="890" y="122">is keep the condition.</text>
+
+          <line class="ln" x1="252" y1="77" x2="288" y2="77" marker-end="url(#r-steel)"/>
+          <line class="ln" x1="542" y1="77" x2="578" y2="77" marker-end="url(#r-steel)"/>
+          <line class="ln" x1="832" y1="77" x2="868" y2="77" marker-end="url(#r-steel)"/>
+
+          <!-- where the position lands -->
+          <text class="tag" x="4" y="190">CASE AS BUILT</text>
+          <line class="guide" x1="4" y1="198" x2="1116" y2="198"/>
+          <line class="guide" x1="4" y1="306" x2="1116" y2="306"/>
+          <text class="tag" x="4" y="324">CUT BACK</text>
+
+          <line class="tick" x1="125" y1="146" x2="125" y2="206"/>
+          <line class="tick" x1="415" y1="146" x2="415" y2="288"/>
+          <line class="tick" x1="705" y1="146" x2="705" y2="226"/>
+          <line class="tick" x1="995" y1="146" x2="995" y2="236"/>
+
+          <polyline class="ln-dash" points="415,288 995,276"/>
+          <polyline class="ln" points="125,206 415,288"/>
+          <polyline class="ln-gold" points="415,288 705,226 995,236"/>
+
+          <circle class="dot" cx="125" cy="206" r="5"/>
+          <circle class="dot" cx="415" cy="288" r="5"/>
+          <circle class="dot-gold" cx="705" cy="226" r="6"/>
+          <circle class="dot-gold" cx="995" cy="236" r="6"/>
+          <circle class="dot-open" cx="995" cy="276" r="5"/>
+
+          <text class="lbl-gold" x="1010" y="240">final position</text>
+          <text class="sub" x="1010" y="280">without round 3</text>
+        </svg>
+      </div>
+      <figcaption><b>Fig. 4</b> · A sketch of the mechanism, not measured data. The skeptic only looks for problems. Drop the rebuttal and those go into the final position unanswered, so conditions get dropped that should stay. A fifth role, the evidence auditor, can check a new batch of records against the claim.</figcaption>
+    </figure>
+    <div class="note" role="note" style="margin:16px 0 0">
+      <p class="h">Then the source check.</p>
+      <p class="d">The writer never grades its own work. A fresh assistant that did not write the draft compares every sentence with the transcript and the records. Words the draft dropped, such as "maybe", are put back. A line that conflicts with a record is marked for you. Anything with no source is cut.</p>
+    </div>
+  </section>
+
+  <!-- 07 SKILLS -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">07</span><h2>Fifteen skills, four jobs</h2><span class="lede">You don't have to type these. The assistant picks one from what you ask.</span></div>
+    <div class="note" role="note">
+      <p class="h">It's a chat. These are the skills it can load.</p>
+      <p class="d">A skill is a saved set of instructions the assistant loads when your request matches it. Ask what you are still missing and it loads <code>gap-report</code>. The skills are plain text files, so any AI that can open the folder can read them.</p>
+    </div>
+    <div class="cmd-grid">
+      <div class="card cmd-card">
+        <h3>Handle documents</h3>
+        <ul class="cmds">
+          <li><div class="c">docs</div><div class="d">List and summarize every document.</div></li>
+          <li><div class="c">read-doc</div><div class="d">Show one document in full.</div></li>
+          <li><div class="c">edit-doc</div><div class="d">Change a document in place.</div></li>
+          <li><div class="c">new-doc</div><div class="d">Create a document from instructions.</div></li>
+          <li><div class="c">pull</div><div class="d">With Drive on: bring down files you don't have. Never deletes, and replaces a file only after you say yes.</div></li>
+          <li><div class="c">push</div><div class="d">With Drive on: show you the list, then send your changes when you say yes. Your copy wins.</div></li>
+        </ul>
+      </div>
+
+      <div class="card cmd-card">
+        <h3>Track</h3>
+        <ul class="cmds">
+          <li><div class="c">condition-status</div><div class="d">One table showing where every condition stands.</div></li>
+          <li><div class="c">gap-report</div><div class="d">What is still missing, in order, with who to ask.</div></li>
+          <li><div class="c">update-master-report</div><div class="d">Rebuild the Master Status Report from all the evidence. It replaces, never appends.</div></li>
+        </ul>
+        <h3>Write</h3>
+        <ul class="cmds">
+          <li><div class="c">draft-statement<span class="pips" role="img" aria-label="runs the four rounds"><span></span><span></span><span></span><span></span></span></div><div class="d">Personal statement for VA Form 21-4138.</div></li>
+          <li><div class="c">va-brief</div><div class="d">The 400-character description VA.gov asks for, source-checked before you paste it.</div></li>
+        </ul>
+      </div>
+
+      <div class="card cmd-card">
+        <h3>Analyze</h3>
+        <ul class="cmds">
+          <li><div class="c">process-interview<span class="pips" role="img" aria-label="runs the four rounds"><span></span><span></span><span></span><span></span></span></div><div class="d">Work an interview transcript against the rating criteria.</div></li>
+          <li><div class="c">condition-review<span class="pips" role="img" aria-label="runs the four rounds"><span></span><span></span><span></span><span></span></span></div><div class="d">Review every claimed condition, grouped by body system.</div></li>
+          <li><div class="c">va-rate</div><div class="d">Compares a condition with the rating criteria in 38 CFR Part 4.<sup>1</sup> An estimate, not a prediction.</div></li>
+          <li><div class="c">calc-rating</div><div class="d">A combined-rating estimate three ways: conservative, expected and optimistic.<sup>2</sup> Not a prediction.</div></li>
+        </ul>
+        <div class="legend"><span class="pips" aria-hidden="true"><span></span><span></span><span></span><span></span></span>Runs the four rounds from section 06.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 RULES -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">08</span><h2>Six rules that don't bend</h2><span class="lede">The rules file applies to every skill and every role.</span></div>
+    <div class="two">
+      <div class="card panel rules">
+        <ol class="rule-list">
+          <li>
+            <span class="rn">0</span>
+            <div><div class="h">Keep it true, and don't script it.</div><div class="d">Statements come from your recorded sessions, your records and what you tell the assistant directly. Nothing else goes in. At an exam you say how you are that day, in your own words.</div></div>
+          </li>
+          <li>
+            <span class="rn">1</span>
+            <div><div class="h">File every condition with a truthful link to service.</div><div class="d">Even at 0%. VA can agree a condition is connected to your service and still rate it at 0%. That can open VA health care for that condition, can protect the effective date (the date benefits can count from) and can support a secondary claim (a claim for a condition caused by it). Weak evidence means look for more, never stretch what is said.</div></div>
+          </li>
+          <li>
+            <span class="rn">2</span>
+            <div><div class="h">Run all four rounds.</div><div class="d">Advocate, skeptic, rebuttal, synthesis. The default is keep. A condition leaves the list only if it is a literal duplicate, if it cannot be connected to service in any way, or if you withdraw it.</div></div>
+          </li>
+        </ol>
+      </div>
+      <div class="card panel rules">
+        <ol class="rule-list">
+          <li>
+            <span class="rn">3</span>
+            <div><div class="h">Personal constraints come before deadlines.</div><div class="d">Still serving, a medical board, a clearance review, a job at stake? Write it in your case profile and the assistant raises it before any filing, exam or referral. It never suggests putting off care you need.</div></div>
+          </li>
+          <li>
+            <span class="rn">4</span>
+            <div><div class="h">Protect your privacy.</div><div class="d">No Social Security number, DoD ID, clearance level or program name in a prompt. Nothing classified. The assistant never files, submits or emails anything for you.</div></div>
+          </li>
+          <li>
+            <span class="rn">5</span>
+            <div><div class="h">Learn from corrections.</div><div class="d">When you correct it, it says the correction back as one plain rule and offers to add it to the rules file. Most of the rules started that way.</div></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 FIRST THINGS -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">09</span><h2>Three things to get right first</h2><span class="lede">Before you share a record or file anything.</span></div>
+    <div class="wires">
+      <div class="wire" role="note">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5L18.5 17H1.5L10 2.5z" stroke-linejoin="round"/><path d="M10 8v4M10 14.5h.01" stroke-linecap="round"/></g></svg>
+        <div><div class="h">Know what the AI company sees.</div><div class="d">Whatever you type or upload goes to the company that runs the AI. Read its privacy and training settings before you share anything medical. You can get the plan, the checklist and the questions without sharing any records.</div></div>
+      </div>
+      <div class="wire" role="note">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5L18.5 17H1.5L10 2.5z" stroke-linejoin="round"/><path d="M10 8v4M10 14.5h.01" stroke-linecap="round"/></g></svg>
+        <div><div class="h">Still serving? Ask first.</div><div class="d">A diagnosis, an exam or a referral can affect retention. Before you file, talk to someone who knows the rules for your component. Answer every military health form truthfully.</div></div>
+      </div>
+      <div class="wire" role="note">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5L18.5 17H1.5L10 2.5z" stroke-linejoin="round"/><path d="M10 8v4M10 14.5h.01" stroke-linecap="round"/></g></svg>
+        <div><div class="h">You sign it, you own it.</div><div class="d">The AI will get things wrong. Read every sentence and fix what isn't true. Have an accredited veterans service organization read your draft before you file (<a href="https://www.va.gov/get-help-from-accredited-representative/">find one on VA.gov</a>). They work on claims at no cost.</div></div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="sources">
+      <p class="eyebrow">Get it</p>
+      <p class="get">The template, with START_HERE and every skill: <a href="https://github.com/TheColtonWilliams/va-claim-workspace">github.com/TheColtonWilliams/va-claim-workspace</a></p>
+      <p class="eyebrow" style="margin-top:22px">Sources</p>
+      <ol>
+        <li>Schedule for Rating Disabilities, 38 C.F.R. pt. 4. <a href="https://www.ecfr.gov/current/title-38/chapter-I/part-4">https://www.ecfr.gov/current/title-38/chapter-I/part-4</a></li>
+        <li>Combined ratings table, 38 C.F.R. § 4.25. <a href="https://www.ecfr.gov/current/title-38/section-4.25">https://www.ecfr.gov/current/title-38/section-4.25</a></li>
+      </ol>
+    </div>
+    <div class="sign">
+      <p class="crisis"><strong>In crisis?</strong> The Veterans Crisis Line is free and open all day, every day. Call <a href="tel:988">988</a> and press 1, or text <a href="sms:838255">838255</a>.</p>
+      <p class="disc">A method for preparing your own claim. Not legal or medical advice. Not connected to or endorsed by VA or any part of the U.S. government.</p>
+    </div>
+    <p class="meta" style="margin-top:22px">VA claim workspace · Field guide · 2026-12-26 · Method by TheColtonWilliams · CC BY 4.0</p>
+  </footer>
+
+</div>
+</body>
+</html>

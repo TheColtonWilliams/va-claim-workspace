@@ -13,8 +13,9 @@ working one real claim. Each round showed what was missing, and each correction
 became a rule. None of that veteran's records or conditions are in here. You
 start empty and grow your own.
 
-Prefer pictures? The [illustrated field guide](https://claude.ai/artifact/Tu5gTgiM8yQiMar6QsrCrD)
-shows the whole method on one page.
+Prefer pictures? The [illustrated field guide](https://thecoltonwilliams.github.io/va-claim-workspace/)
+shows the whole method on one page. The page itself is in this folder at
+`docs/index.html`, and it opens in any browser.
 
 ## Start here
 
@@ -278,6 +279,7 @@ AGENTS.md                    the rules
 CLAUDE.md, GEMINI.md         pointers to AGENTS.md
 .claude/commands/            the skills
 .claude/agents/              the five roles
+docs/index.html              the illustrated field guide
 ```
 
 Name records `YYYYMMDD_source_what-it-is.pdf` so they sort by date.
@@ -345,6 +347,7 @@ VA or any part of the U.S. government.
 |---|---|
 | Project folder with the rules, 15 skills and five roles | Yes |
 | Chat-only version for any AI | Yes |
+| Illustrated one-page field guide | Yes |
 | Interview guide, tracker, conditions list and case profile, all blank | Yes |
 | Works with your files on your computer only | Yes |
 | Optional Drive sync limited to one folder | Yes |

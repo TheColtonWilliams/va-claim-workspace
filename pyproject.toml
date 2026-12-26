@@ -9,7 +9,7 @@ description = "Project folder for preparing your own VA disability claim with an
 requires-python = ">=3.11"
 authors = [{name = "TheColtonWilliams"}]
 license = {text = "Apache-2.0"}
-dependencies = ["click>=8.0", "python-docx>=1.1", "openpyxl>=3.1"]
+dependencies = ["click>=8.0", "python-docx>=1.1", "openpyxl>=3.1", "pypdf[crypto]>=4.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

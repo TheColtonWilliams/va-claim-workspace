@@ -165,6 +165,14 @@ class TestSync:
         assert args[1] == "testremote:Claim/remote_dir"
         assert args[2] == "/local"
 
+    @pytest.mark.parametrize("direction", ["up", "down"])
+    def test_the_sorters_working_files_stay_on_this_computer(self, drive, mock_rclone, tmp_path, direction):
+        mock_rclone.run.return_value = MagicMock(stdout="", stderr="")
+        drive.sync(str(tmp_path), direction=direction)
+        args = mock_rclone.run.call_args[0][0]
+        excluded = [args[i + 1] for i, arg in enumerate(args) if arg == "--exclude"]
+        assert ".sort_records.lock" in excluded and "sort_log.csv" not in excluded
+
     def test_sync_dry_run(self, drive, mock_rclone, tmp_path):
         mock_rclone.run.return_value = MagicMock(stdout="", stderr="")
         drive.sync(str(tmp_path), direction="up", dry_run=True)

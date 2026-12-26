@@ -13,7 +13,7 @@ Before running agents, confirm you will enforce:
 ## Setup
 
 1. Read `claim-workspace/CASE_PROFILE.md` for veteran context (name, branch, MOS, service history, locations, dates, known exposures). You will paste the relevant parts into each agent prompt below.
-2. Find the matching transcript in `./claim-files/va_claim/interviews/` (search recursively, match partial names case-insensitively). If ambiguous, ask.
+2. Find the matching transcript in `./claim-files/va_claim/interviews/` (search recursively, match partial names case-insensitively). If ambiguous, ask. If it is not there, run `python scripts/sort_records.py list`: if the transcript is waiting in the inbox, sort it first with the `sort-records` skill.
 3. Read the transcript: `source .venv/bin/activate && python scripts/doc_read.py <transcript_path>`
 4. Read these reference files (use doc_read.py for .docx/.xlsx, Read tool for .md/.txt/.pdf):
    - `claim-files/reference/VA_Rating_Reference.md` — diagnostic codes and rating criteria

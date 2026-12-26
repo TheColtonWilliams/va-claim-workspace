@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = ROOT / "claim-files"
 
 FOLDERS = [
+    "inbox",
     "medical_records/military",
     "medical_records/civilian",
     "military_records",
@@ -19,6 +20,9 @@ FOLDERS = [
     "reference/exposure_reports",
     "reference/external",
     "va_claim/interviews",
+    "va_claim/va_letters",
+    "va_claim/statements_from_others",
+    "va_claim/photos",
     "va_claim/personal_statements",
 ]
 
@@ -129,6 +133,7 @@ def main() -> None:
     print("Workspace ready." if made else "Nothing to do: every starter file already exists.")
     print("Your files are in claim-files/ on this computer. Nothing goes to Google Drive "
           "unless you turn it on: see the README.")
+    print("Put new records in claim-files/inbox/ and ask the assistant to sort them.")
 
 
 if __name__ == "__main__":

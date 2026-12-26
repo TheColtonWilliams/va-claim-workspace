@@ -16,7 +16,7 @@ If `claim-files/` does not exist yet, set it up with them using "Set up the proj
 | They ask for | Skill file |
 |---|---|
 | New files from Drive / send files to Drive (only if they use Drive) | `pull` / `push` |
-| A file that is somewhere else on this computer | No skill. Copy it into `claim-files/` (see "Working with files") |
+| New records to sort or name, wherever they are on this computer | `sort-records` |
 | Work up an interview | `process-interview` |
 | Where does everything stand | `condition-status` |
 | What is missing, what to ask next | `gap-report` |
@@ -34,9 +34,10 @@ If a file a skill names does not exist yet, say so and carry on with what is the
 
 - Activate the environment first: `source .venv/bin/activate`. On Windows, skip that and run `.venv\Scripts\python` wherever a skill says `python`, and `.venv\Scripts\gdrive` for `gdrive`.
 - Read .docx, .xlsx and .csv with `python scripts/doc_read.py <file>`. Write .docx with `python scripts/doc_write.py <file> <text file or ->`. Writing replaces the whole document and drops formatting you do not put back, so copy the original to `claim-workspace/tmp/` first and keep that copy until the veteran has checked the new file. `doc_write.py` writes .docx only.
-- Read PDFs with your own file reader; `doc_read.py` does not read them. `$ARGUMENTS` in a skill means whatever the veteran asked for. "The Read tool" means your own file reader.
+- Read PDFs with your own file reader; `doc_read.py` does not read them. `python scripts/sort_records.py text <file>` prints the words on the first pages of a PDF that has a text layer. A scanned page has none: look at the page itself. `$ARGUMENTS` in a skill means whatever the veteran asked for. "The Read tool" means your own file reader.
 - Put temporary files in `claim-workspace/tmp/` (create it if it is missing) and delete them when done. Git ignores that folder and it is never sent to Drive.
-- When the veteran says a file is somewhere else on this computer (Downloads, Desktop), look only in the folder they named and only when they ask. If more than one file could be the one, ask which. Copy it into the matching folder in `claim-files/` and leave the original where it is. Name it `YYYYMMDD_source_what-it-is` and keep its extension. A transcript goes in `claim-files/va_claim/interviews/`. Before you work it up, ask if everyone on the call agreed to be recorded.
+- New records go in `claim-files/inbox/`. The veteran does not date, name or sort them: the `sort-records` skill reads each file, names it `YYYYMMDD_source_what-it-is` and moves it to its folder. Run it when the veteran says they added files, and after a `pull` brings files into the inbox. At other times, if files are waiting there that are not listed in `claim-workspace/inbox_waiting.md`, say how many in one line and offer to sort them. Files on that list are waiting on the veteran's answer: do not offer to sort them again. Move or rename a record only with `scripts/sort_records.py`, so every move is logged and can be put back.
+- When the veteran says a file is somewhere else on this computer (Downloads, Desktop), look only in the folder they named and only when they ask. If more than one file could be the one, ask which. Copy only that file into `claim-files/inbox/`, never over a file already there, leave the original where it is, and sort it. Before you work up a transcript, ask if everyone on the call agreed to be recorded.
 
 ## Where the files live
 
@@ -104,7 +105,7 @@ A filing deadline does not automatically outrank a constraint the veteran has fl
 ### Rule 4: Privacy
 
 - Never put a Social Security number, DoD ID, clearance level, or mission or program name in a prompt, a commit or anything written for VA beyond what a VA form requires.
-- Never load classified or controlled material. If you find some, stop and tell the veteran.
+- Never load classified or controlled material. If you find some, stop and tell the veteran. That means a page with a classification marking, and anything that describes an operation, a system or a program. A privacy marking on the veteran's own record (a Privacy Act notice, "For Official Use Only" or "CUI" on their own orders, evaluations or medical forms) is there to protect the veteran's own details and does not stop you from reading it.
 - Never commit `claim-files/` or the filled-in case profile.
 - Never file, submit or email anything for the veteran. They do that.
 

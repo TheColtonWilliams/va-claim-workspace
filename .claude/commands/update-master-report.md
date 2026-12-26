@@ -28,6 +28,7 @@ Read every `*_EVIDENCE_AUDIT.docx` file in `claim-files/va_claim/interviews/` an
 - Read any comprehensive health-summary PDF in `claim-files/medical_records/` (most recent)
 - List all files in `claim-files/medical_records/military/` for reference (don't read all — note what's available)
 - Note what's in `claim-files/reference/exposure_reports/` (public reports relevant to where the veteran served)
+- List `claim-files/va_claim/va_letters/`, `claim-files/va_claim/statements_from_others/` and `claim-files/va_claim/photos/`, and read the ones that bear on a claimed condition. Always read a VA decision letter.
 
 ### Personal Statement Templates
 List files in `claim-files/reference/personal_statement_templates/` — note which conditions have templates available.

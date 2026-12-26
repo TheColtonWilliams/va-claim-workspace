@@ -186,6 +186,9 @@ class GoogleDrive:
         else:
             args = ["copy", remote, local_dir, "--ignore-existing"]
         args.append("--drive-skip-gdocs")
+        # The sorter's own working files stay on this computer.
+        for pattern in (".sort_records.lock", "sort_log.csv.*.tmp", ".*.part"):
+            args += ["--exclude", pattern]
         if dry_run:
             args.append("--dry-run")
         if self.config.verbose:

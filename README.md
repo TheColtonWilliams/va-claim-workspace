@@ -138,7 +138,9 @@ the plan, the checklist and the questions without sharing any records.
    Still serving? Read [Stay honest and stay legal](#stay-honest-and-stay-legal)
    before you file anything or schedule an exam or appointment.
 2. **Ask for your records.** They can take a while. START_HERE has the
-   [list of where to ask](START_HERE.md#step-2-get-the-records).
+   [list of where to ask](START_HERE.md#step-2-get-the-records). As they
+   arrive, drop them in `claim-files/inbox/` just as they are and say "sort
+   my inbox". You don't rename or organize anything.
 3. **Get your interview questions** from the AI and pick one body area.
 4. **Record one talk** with someone who knows you, 30 to 60 minutes. Get
    everyone's yes on the recording. Save the written transcript.
@@ -195,6 +197,7 @@ It's a chat. You don't have to learn commands.
 
 | You say | What happens |
 |---|---|
+| "I dropped my records in the inbox." | It reads each file, scans included, gives it a dated name and puts it in the right folder. It tells you which ones it could not place. |
 | "Work up Tuesday's interview." | All four rounds, the source check, then questions for you |
 | "Where does everything stand?" | One table, every condition |
 | "What am I still missing?" | Gaps in order, with who to ask |
@@ -233,11 +236,12 @@ After setup, whether you or the assistant ran it:
 1. Fill in `claim-workspace/CASE_PROFILE.md`, especially **Personal constraints**.
 2. Save the text of [38 CFR Part 4](https://www.ecfr.gov/current/title-38/chapter-I/part-4)
    as `claim-files/reference/cfr-title38-part4.txt`.
-3. Put your records in `claim-files/`, and each transcript in
-   `claim-files/va_claim/interviews/`.
+3. Put your records and transcripts in `claim-files/inbox/`, just as they
+   are, and say "sort my inbox".
 4. Say: "Read AGENTS.md and my case profile, then tell me what we have and what
    to do first."
-5. After a recorded talk, say: "Work up the interview I just added."
+5. After a recorded talk, drop the transcript in the inbox and say: "Sort my
+   inbox, then work up the interview I just added."
 
 ### Google Drive (optional)
 
@@ -268,11 +272,18 @@ Then tell the assistant you use Drive, so it writes that in your case profile.
 
 ```
 claim-files/                 yours, never in git
+├── inbox/                   drop new records here, any name, any order
 ├── medical_records/         military/ and civilian/
 ├── military_records/        DD 214s, orders, evaluations, awards
 ├── reference/               interview guide, rating text, templates
-└── va_claim/                conditions, tracker, statements
-    └── interviews/          transcripts and their analyses
+│   └── exposure_reports/    published reports about an exposure or a place
+├── va_claim/                conditions, tracker, statements
+│   ├── interviews/          transcripts and their analyses
+│   ├── va_letters/          letters and decisions from VA
+│   ├── statements_from_others/
+│   ├── personal_statements/ drafts of your own statements
+│   └── photos/
+└── sort_log.csv             every file the assistant moved, old name and new
 claim-workspace/             your case profile
 START_HERE.md                the chat-only version
 AGENTS.md                    the rules
@@ -282,7 +293,17 @@ CLAUDE.md, GEMINI.md         pointers to AGENTS.md
 docs/index.html              the illustrated field guide
 ```
 
-Name records `YYYYMMDD_source_what-it-is.pdf` so they sort by date.
+You don't name or sort records. Drop them in `claim-files/inbox/` and ask the
+assistant to sort them. It reads each file, including scanned pages, names it
+`YYYYMMDD_source_what-it-is.pdf` from the date on the document, and moves it
+to its folder, so everything sorts in order. It does this for every file it
+can read without asking you about each one, and leaves anything it can't date
+in the inbox with a question. It never deletes or replaces a record, and "undo
+the last sort" puts a batch back. Look over the dates it reports: an AI can
+misread a scan or pick the wrong date on a page, and everything written later
+cites these records by name. Sorting reads the first pages of every file, so
+what it reads goes to the AI company like anything else the assistant opens.
+That includes an ID number printed on a first page, as on a DD 214.
 
 ## Stay honest and stay legal
 
@@ -325,7 +346,9 @@ you can. This has not been tried with an AI model that runs entirely on your own
 computer.
 
 **Never load classified or controlled material.** That includes describing it
-out loud on a recording.
+out loud on a recording. A privacy notice on your own record, such as a Privacy
+Act statement or "For Official Use Only" on your own orders, is there to protect
+your details and is not what this rule is about.
 
 **Nexus letters come from providers.** You can bring a provider your timeline
 and records. The medical opinion has to be theirs.
@@ -345,14 +368,14 @@ VA or any part of the U.S. government.
 
 | Part | Here? |
 |---|---|
-| Project folder with the rules, 15 skills and five roles | Yes |
+| Project folder with the rules, 16 skills and five roles | Yes |
 | Chat-only version for any AI | Yes |
 | Illustrated one-page field guide | Yes |
 | Interview guide, tracker, conditions list and case profile, all blank | Yes |
 | Works with your files on your computer only | Yes |
 | Optional Drive sync limited to one folder | Yes |
 | Searchable database of every page | Not yet |
-| Automatic renaming of downloaded records | Not yet |
+| Sorting and naming of records you drop in the inbox, scans included | Yes |
 | Saved list of confirmed facts | Not yet. Keep them in `Conditions.docx` for now |
 
 Before you publish a copy or send a change back, make sure nothing of yours is in

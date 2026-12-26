@@ -10,6 +10,7 @@ Generate a prioritized evidence gap report across all claimed VA disability cond
    - `claim-files/reference/Interview_Guide.docx` (via doc_read.py)
    - List all files in `claim-files/va_claim/interviews/` — check for transcripts and *_ANALYSIS.docx files
    - List all files in `claim-files/va_claim/personal_statements/` (if it exists)
+   - List all files in `claim-files/va_claim/va_letters/`, `claim-files/va_claim/statements_from_others/` and `claim-files/va_claim/photos/` (if they exist), and read any VA decision letter
 
 3. For EACH claimed condition, assess what's missing:
 

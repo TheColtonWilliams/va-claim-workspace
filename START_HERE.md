@@ -108,9 +108,14 @@ now, not at the end.
 | VA claims file, if they ever filed | [VA Form 20-10206](https://www.va.gov/find-forms/about-form-20-10206/) |
 | Private doctors, therapists, hospitals | Each office's medical records department or patient portal |
 
-Have them keep everything in one folder on their own computer, named by date,
-such as `YYYYMMDD_clinic_visit-notes.pdf`. Give them a checklist and track what
-they have asked for.
+Have them keep everything in one folder on their own computer. When they share
+a record with you, give them a name for it that starts with its date, such as
+`20240315_clinic_visit-notes.pdf`, so the folder sorts in order. Use the date
+of the visit, test or event, not the date it was printed or downloaded. If you
+cannot tell which date that is, ask. Leave people's names and ID numbers out of
+the name, and tell them to check the date, because you can misread one. They
+should not have to work the name out themselves.
+Give them a checklist and track what they have asked for.
 
 ### Step 3: Record the talk
 

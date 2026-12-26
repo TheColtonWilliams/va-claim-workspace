@@ -2,6 +2,8 @@ Draft a personal statement (VA Form 21-4138) for a specific condition using the 
 
 The user will provide: $ARGUMENTS (condition name)
 
+**On a model on this computer** (the AI model line of `CASE_PROFILE.md` says so): first build a notes file in `claim-workspace/tmp/`: for each transcript, find the condition's words with `python scripts/doc_read.py <transcript> --find "<word>" --context 5` and save the matching lines with the file name and line numbers. Then run one round per session from that notes file, saving each round to its own file. Do not run the source check yourself: give the veteran each sentence beside its quoted source, and write the status as "not independently checked".
+
 ## MANDATORY RULES (from AGENTS.md)
 
 Before running agents, confirm you will enforce:

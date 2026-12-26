@@ -2,7 +2,8 @@
 
 Every skill reads this file to learn who the claim is about. Copy it to
 `CASE_PROFILE.md` in this folder and fill it in. Git ignores the filled-in copy.
-Your AI assistant will read it, so its contents go to that AI's provider.
+Your AI assistant will read it. With a cloud assistant, its contents go to the
+company that runs it.
 Leave out your Social Security number, DoD ID and clearance details.
 
 ## Veteran
@@ -22,6 +23,16 @@ Local only is the default: your records stay in `claim-files/` on this computer,
 nothing goes to Google Drive, and backing up this whole project folder is
 yours to do. Write Google Drive only after you have run `gdrive init` (README,
 "Google Drive (optional)").
+
+## Where the AI runs
+
+- **AI model:** (cloud service / on this computer, checked YYYY-MM-DD)
+
+Cloud service is the usual case: what the assistant reads goes to the company
+that runs it. Write "on this computer" only after `python scripts/check_local.py`
+says Ready, and copy the line it prints. Run that check again if you change the
+model or the tool (README, "Run the AI on your own computer"). Change this line
+back to "cloud service" before you open the project with a cloud assistant.
 
 ## Service history
 

@@ -2,6 +2,8 @@ Perform a full-portfolio four-round review of every claimed condition, deploying
 
 The user will provide: $ARGUMENTS — optional current VA.gov state (pasted condition list). If omitted, read the current state from the Master Status Report.
 
+**On a model on this computer** (the AI model line of `CASE_PROFILE.md` says so): do not run this skill. It reads the whole claim at once, which is more than a small model can hold. Say so, and offer `condition-status` or `gap-report`. For a full review before filing, point the veteran to their service organization.
+
 ## When to run this command
 
 - User has updated the VA.gov filing list and wants a fresh review
@@ -21,7 +23,7 @@ Before deploying any agents, confirm you understand and will enforce:
 
 1. Read `claim-workspace/CASE_PROFILE.md` and **flag any Personal constraints at the top of your response**. Remind the user this is planning, not filing.
 
-2. Read baseline reference files (use `doc_read.py` for .docx/.xlsx, Read tool for .md/.txt/.pdf):
+2. Read baseline reference files (use `doc_read.py` for .docx/.xlsx; for .md/.txt/.pdf use your own file reader, or `doc_read.py` if you have none):
    - `claim-files/va_claim/Master_Status_Report.docx`
    - `claim-files/reference/VA_Rating_Reference.md`
    - `claim-files/reference/cfr-title38-part4.txt` (search on demand)

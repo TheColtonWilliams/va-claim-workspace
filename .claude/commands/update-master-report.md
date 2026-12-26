@@ -2,9 +2,13 @@ Rebuild the Master Status Report from all source evidence, meeting notes, analys
 
 This skill regenerates the entire Master Status Report from scratch using ground-truth sources. It does not append — it replaces the report with a clean, current, comprehensive version.
 
+**On a model on this computer** (the AI model line of `CASE_PROFILE.md` says so): do not run this skill. It reads every analysis and record and writes a report larger than a small model can hold. Say so, and offer `condition-status` or `gap-report`.
+
 ## Step 1: Read ALL Source Material
 
-Read every source below. Use `source .venv/bin/activate && python scripts/doc_read.py <path>` for .docx/.xlsx/.csv files and the Read tool for .pdf/.md/.txt files.
+Copy every source-check status forward exactly as it was written. "Not independently checked" stays "not independently checked": never write it as PASSED.
+
+Read every source below. Use `source .venv/bin/activate && python scripts/doc_read.py <path>` for .docx/.xlsx/.csv files and your own file reader for .pdf/.md/.txt files (or `doc_read.py` if you have none).
 
 ### Case Profile
 - `claim-workspace/CASE_PROFILE.md` — veteran name, branch, MOS, service history, personal constraints, current conditions list

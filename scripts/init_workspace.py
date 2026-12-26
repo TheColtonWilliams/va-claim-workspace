@@ -131,6 +131,8 @@ def main() -> None:
     for path in made:
         print(f"created {path.relative_to(ROOT)}")
     print("Workspace ready." if made else "Nothing to do: every starter file already exists.")
+    print("What your AI assistant reads goes to the company that runs it, unless you set it up with "
+          "a model on this computer (README, \"Run the AI on your own computer\").")
     print("Your files are in claim-files/ on this computer. Nothing goes to Google Drive "
           "unless you turn it on: see the README.")
     print("Put new records in claim-files/inbox/ and ask the assistant to sort them.")

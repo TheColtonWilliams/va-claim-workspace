@@ -196,7 +196,7 @@ def test_list_says_what_kind_of_file_each_one_is(files):
     out = run(files, "list").stdout
     assert "4 files waiting" in out and ".DS_Store" not in out
     assert "typed.pdf  [pdf, under 1 KB, 1 page, has text]" in out
-    assert "scan: no text, look at the pages" in out
+    assert "scan: no text layer" in out
     assert "photo.JPG  [image" in out
     assert "ALREADY HERE as military_records/20100601_army_dd214.pdf" in out
 
@@ -206,7 +206,7 @@ def test_text_prints_the_words_and_says_when_a_page_is_a_scan(files):
     make_pdf(files / "inbox/scanned.pdf")
     typed = run(files, "text", "typed.pdf")
     assert "=== page 1 of 1 ===" in typed.stdout and "Date of service: 03/15/2024" in typed.stdout
-    assert "It is a scan" in run(files, "text", "scanned.pdf", "--pages", "last").stdout
+    assert "It is a scan" in run(files, "text", "scanned.pdf", "--pages", "last", "--no-ocr").stdout
     assert run(files, "text", "typed.pdf", "--pages", "one").returncode == 1
 
 

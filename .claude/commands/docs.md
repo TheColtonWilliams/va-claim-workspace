@@ -6,5 +6,5 @@ List all documents in `./claim-files/` and provide a brief summary of each.
    source .venv/bin/activate && python scripts/doc_read.py <file_path>
    ```
 3. Present a table with: filename, type, and a 1-sentence summary of what the document contains.
-4. For .pdf files, note them as PDF (read with the Read tool directly).
+4. For .pdf files, note them as PDF (read with your own file reader, or `python scripts/doc_read.py <file> --pages 1-3`).
 5. Group files by subdirectory.

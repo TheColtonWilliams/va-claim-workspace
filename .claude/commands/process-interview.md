@@ -2,6 +2,8 @@ Process a recorded interview: advocate, skeptic, rebuttal, synthesis, then an in
 
 The user will provide: $ARGUMENTS (a meeting name, number, or filename)
 
+**On a model on this computer** (the AI model line of `CASE_PROFILE.md` says so): work one condition at a time and one round per session. Save each round to `claim-workspace/tmp/<meeting>_<condition>_<round>.md` and ask the veteran to start a new session for the next round, which reads the earlier files. Do not paste the transcript into a prompt: find the condition's part with `python scripts/doc_read.py <transcript> --find "<word>" --context 5`. Do not run the source check yourself: give the veteran each sentence beside its quoted source, and write the status as "not independently checked".
+
 ## MANDATORY RULES (from AGENTS.md)
 
 Before running agents, confirm you will enforce:
@@ -15,7 +17,7 @@ Before running agents, confirm you will enforce:
 1. Read `claim-workspace/CASE_PROFILE.md` for veteran context (name, branch, MOS, service history, locations, dates, known exposures). You will paste the relevant parts into each agent prompt below.
 2. Find the matching transcript in `./claim-files/va_claim/interviews/` (search recursively, match partial names case-insensitively). If ambiguous, ask. If it is not there, run `python scripts/sort_records.py list`: if the transcript is waiting in the inbox, sort it first with the `sort-records` skill.
 3. Read the transcript: `source .venv/bin/activate && python scripts/doc_read.py <transcript_path>`
-4. Read these reference files (use doc_read.py for .docx/.xlsx, Read tool for .md/.txt/.pdf):
+4. Read these reference files (use doc_read.py for .docx/.xlsx; for .md/.txt/.pdf use your own file reader, or doc_read.py if you have none):
    - `claim-files/reference/VA_Rating_Reference.md` — diagnostic codes and rating criteria
    - `claim-files/reference/Interview_Guide.docx` — interview structure and condition groupings
    - `claim-files/va_claim/Conditions.docx` — current condition documentation

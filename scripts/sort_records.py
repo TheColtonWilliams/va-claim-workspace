@@ -6,7 +6,7 @@ decides its date, who produced it, what it is and which folder it belongs in. Th
 does the moving, and only the moving:
 
     sort_records.py list                      what is waiting, and what kind of file each is
-    sort_records.py text FILE [--pages 1-3]   the words on those pages (blank for a scanned page)
+    sort_records.py text FILE [--pages 1-3]   the words on those pages (scans by local OCR, if set up)
     sort_records.py apply PLAN.json           name and move every row of the plan
     sort_records.py undo [--run N]            put a run back where it was (default: the last one)
     sort_records.py correct FILE --date ...   correct the name or folder of a record already sorted
@@ -384,7 +384,7 @@ def pdf_summary(path: Path) -> str:
     if total == 0:
         return "0 pages"
     sample = [len(re.sub(r"\s", "", page_text(reader, i))) >= 20 for i in range(min(total, 3))]
-    words = "has text" if all(sample) else "scan: no text, look at the pages" if not any(sample) \
+    words = "has text" if all(sample) else "scan: no text layer" if not any(sample) \
         else "part text, part scan"
     return f"{total} page{'s' if total != 1 else ''}, {words}"
 
@@ -585,14 +585,51 @@ def cmd_list(files: Path, args) -> int:
     return 0
 
 
+def load_ocr():
+    """The local OCR helper beside this script, or None if it is not there."""
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        import ocr
+        return ocr
+    except ImportError:
+        return None
+
+
+OCR_NOTE = "read by OCR on this computer: check dates and numbers against the page"
+
+
 def cmd_text(files: Path, args) -> int:
     path = find(args.file, files / INBOX, files, Path.cwd())
     if path is None:
         print(f"No such file: {args.file}. Give the name as `list` prints it.", file=sys.stderr)
         return 1
-    if kind_of(path) != "pdf":
-        print("This command reads PDFs. Read other files with doc_read.py or your own file reader.",
-              file=sys.stderr)
+    kind = kind_of(path)
+    if args.ocr and args.no_ocr:
+        print("Give --ocr or --no-ocr, not both.", file=sys.stderr)
+        return 1
+    ocr = None if args.no_ocr else load_ocr()
+    if kind == "image":
+        if args.no_ocr:
+            print("This is a picture. It can only be read by OCR, and you asked for no OCR. Look at the "
+                  "picture itself.", file=sys.stderr)
+            return 1
+        if ocr is None or not ocr.available():
+            print("This picture can only be read by OCR, which is not set up on this computer. Look at the "
+                  "picture itself, or run: python scripts/ocr.py check", file=sys.stderr)
+            return 1
+        try:
+            text = ocr.image_text(path)
+        except ocr.OcrError as error:
+            print(f"{path.name}: {error}.", file=sys.stderr)
+            return 1
+        print(f"=== {path.name} ({OCR_NOTE}) ===")
+        print(text if text else "[OCR found no words in this picture. Look at the picture itself.]")
+        return 0
+    if kind != "pdf":
+        print("This command reads PDFs and pictures. Read other files with doc_read.py or your own file "
+              "reader.", file=sys.stderr)
         return 1
     reader, problem = open_pdf(path)
     if problem:
@@ -604,12 +641,38 @@ def cmd_text(files: Path, args) -> int:
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
+    can_ocr = ocr is not None and ocr.available(for_pdf=True)
+    if args.ocr and not can_ocr:
+        print("OCR is not set up on this computer, so --ocr changes nothing: python scripts/ocr.py check",
+              file=sys.stderr)
+    unread = 0
     for number in pages:
         text = page_text(reader, number - 1)
+        has_text = len(re.sub(r"\s", "", text)) >= 20
+        if has_text and not (args.ocr and can_ocr):
+            print(f"=== page {number} of {total} ===")
+            print(text)
+            continue
+        if can_ocr:
+            try:
+                words = ocr.pdf_page_text(path, number)
+            except ocr.OcrError as error:
+                if has_text:                          # --ocr failed: the page's own text is still there
+                    print(f"=== page {number} of {total} (OCR failed: {error}. This is the page's own "
+                          f"text layer) ===")
+                    print(text)
+                    continue
+                words = f"[OCR could not read this page ({error}). Look at the page itself.]"
+            print(f"=== page {number} of {total} ({OCR_NOTE}) ===")
+            print(words if words else "[OCR found no words on this page. Look at the page itself.]")
+            continue
+        unread += 1
         print(f"=== page {number} of {total} ===")
         print(text if text else "[No text on this page. It is a scan: look at the page itself.]")
     if not pages:
         print(f"{path.name} has {total} pages. None of the pages you asked for exist.")
+    if unread and not args.no_ocr:
+        print("\nTo read scanned pages on this computer, set up OCR: python scripts/ocr.py check")
     return 0
 
 
@@ -856,9 +919,11 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     listing = commands.add_parser("list", help="what is waiting in the inbox")
     listing.add_argument("--json", action="store_true")
-    text = commands.add_parser("text", help="the words on some pages of a PDF")
+    text = commands.add_parser("text", help="the words on some pages of a PDF, or on a picture")
     text.add_argument("file")
     text.add_argument("--pages", default="1-3", help="for example 1-3, 7, last (default 1-3)")
+    text.add_argument("--ocr", action="store_true", help="read every page by OCR, even one that has text")
+    text.add_argument("--no-ocr", action="store_true", help="never use OCR")
     apply = commands.add_parser("apply", help="name and move every row of a plan")
     apply.add_argument("plan")
     apply.add_argument("--dry-run", action="store_true")

@@ -2,6 +2,8 @@ Generate the 400-character VA.gov submission description for a condition, then r
 
 The user will provide: $ARGUMENTS (condition name, or "all" for every condition)
 
+**On a model on this computer** (the AI model line of `CASE_PROFILE.md` says so): one condition per run, never `all`. Count the characters with `python -c "import sys; print(len(open(sys.argv[1], encoding='utf-8').read().strip()))" <file>`, not by eye. Do not run the source check yourself: give the veteran the description beside the lines it came from, and write the status as "not independently checked".
+
 ## Instructions
 
 1. Read `claim-workspace/CASE_PROFILE.md` for service dates and locations. Its exposures list and its "How it connects to service" column tell you where to look. They are not sources for a brief.

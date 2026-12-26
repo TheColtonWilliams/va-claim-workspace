@@ -355,7 +355,7 @@ footer.foot{margin-top:56px;padding-top:22px;border-top:2px solid var(--accent);
     <p class="eyebrow">Bottom Line Up Front</p>
     <p>The goal is an <strong>honest record</strong> of your service and how it affects you now, organized so the VA employee who rates the claim can follow it. The statement is built ahead of time from your recorded sessions and your records, so you never need a script. After you file, VA may schedule an exam (a compensation and pension exam, often called a C&amp;P exam). At that exam, say truthfully how you feel that day. If you need a detail, point to your file or ask for a minute to review your prepared statement.</p>
     <p>You get there by talking. You sit down on a recorded call with <strong>someone who knows you</strong> and work through the questions. The transcript becomes the raw material for your personal statements, your exam reference and the history a provider needs to form their own opinion.</p>
-    <p>The assistant <strong>tests both sides</strong> of each condition before it hands you a draft, and a separate checker traces every line back to something you said or a record. You read every sentence and you file it yourself. Whatever the AI reads goes to the company that runs it, so check its privacy settings first.</p>
+    <p>The assistant <strong>tests both sides</strong> of each condition before it hands you a draft, and a separate checker traces every line back to something you said or a record. You read every sentence and you file it yourself. With a cloud assistant, whatever it reads goes to the company that runs it, so check its privacy settings first. A model on your own computer keeps what it reads there, as long as the tool is set to that model and its web tools are off.</p>
   </div>
 
   <!-- 01 TWO WAYS IN -->
@@ -365,7 +365,7 @@ footer.foot{margin-top:56px;padding-top:22px;border-top:2px solid var(--accent);
       <div class="card q-card">
         <div class="k">An AI tool that can open a folder on your computer</div>
         <h3>Project folder</h3>
-        <p><a href="https://github.com/TheColtonWilliams/va-claim-workspace">Download the folder</a> (green Code button, then Download ZIP) and unzip it. Install Python, a free program the setup needs. Then open the folder as a project in your AI tool and ask it to set things up. The assistant reads the rules file, picks a skill from what you ask, creates your files in the folder and works the whole claim. Built with Claude Code, which needs a paid Claude plan, and only used with it so far. Claude Cowork, Codex, Gemini CLI and similar tools read the same plain-text rules, so expect to adjust.</p>
+        <p><a href="https://github.com/TheColtonWilliams/va-claim-workspace">Download the folder</a> (green Code button, then Download ZIP) and unzip it. Install Python, a free program the setup needs. Then open the folder as a project in your AI tool and ask it to set things up. The assistant reads the rules file, picks a skill from what you ask, creates your files in the folder and works the whole claim. Built with Claude Code, which needs a paid Claude plan, and used almost only with it. Claude Cowork, Codex, Gemini CLI and similar tools read the same plain-text rules, so expect to adjust. It can also run on an AI model on your own computer: in one small test that sorted records well and was not safe for drafting.</p>
         <p class="fit"><b>Good for</b> keeping every file together and working the whole claim.</p>
       </div>
       <div class="card q-card">
@@ -377,7 +377,7 @@ footer.foot{margin-top:56px;padding-top:22px;border-top:2px solid var(--accent);
     </div>
     <div class="note" role="note" style="margin:16px 0 0">
       <p class="h">Where your files live.</p>
-      <p class="d">On your computer only, unless you turn on Google Drive. Local is how the folder starts and needs no setup. It is the only copy, so backing it up is yours to do. Drive adds a second copy in the one folder you pick. Either way, what the assistant reads goes to the company that runs it.</p>
+      <p class="d">On your computer only, unless you turn on Google Drive. Local is how the folder starts and needs no setup. It is the only copy, so backing it up is yours to do. Drive adds a second copy in the one folder you pick. Where the files live does not decide where the AI runs. A cloud assistant sends what it reads to the company that runs it. A model on your own computer does not, as long as the tool is set to that model and its web tools are off.</p>
     </div>
   </section>
 
@@ -808,7 +808,7 @@ footer.foot{margin-top:56px;padding-top:22px;border-top:2px solid var(--accent);
     </figure>
     <div class="note" role="note" style="margin:16px 0 0">
       <p class="h">Then the source check.</p>
-      <p class="d">The writer never grades its own work. A fresh assistant that did not write the draft compares every sentence with the transcript and the records. Words the draft dropped, such as "maybe", are put back. A line that conflicts with a record is marked for you. Anything with no source is cut.</p>
+      <p class="d">The writer never grades its own work. A fresh assistant that did not write the draft compares every sentence with the transcript and the records. Words the draft dropped, such as "maybe", are put back. A line that conflicts with a record is marked for you. Anything with no source is cut. With an AI model on your own computer, that check is yours: you get each sentence beside its source and read them.</p>
     </div>
   </section>
 
@@ -817,7 +817,7 @@ footer.foot{margin-top:56px;padding-top:22px;border-top:2px solid var(--accent);
     <div class="sec-head"><span class="num">07</span><h2>Sixteen skills, four jobs</h2><span class="lede">You don't have to type these. The assistant picks one from what you ask.</span></div>
     <div class="note" role="note">
       <p class="h">It's a chat. These are the skills it can load.</p>
-      <p class="d">A skill is a saved set of instructions the assistant loads when your request matches it. Ask what you are still missing and it loads <code>gap-report</code>. The skills are plain text files, so any AI that can open the folder can read them.</p>
+      <p class="d">A skill is a saved set of instructions the assistant loads when your request matches it. Ask what you are still missing and it loads <code>gap-report</code>. The skills are plain text files, so any AI that can open the folder can read them. A small model on your own computer is for sorting records, not for drafting.</p>
     </div>
     <div class="cmd-grid">
       <div class="card cmd-card">
@@ -905,7 +905,7 @@ footer.foot{margin-top:56px;padding-top:22px;border-top:2px solid var(--accent);
     <div class="wires">
       <div class="wire" role="note">
         <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5L18.5 17H1.5L10 2.5z" stroke-linejoin="round"/><path d="M10 8v4M10 14.5h.01" stroke-linecap="round"/></g></svg>
-        <div><div class="h">Know what the AI company sees.</div><div class="d">Whatever you type or upload goes to the company that runs the AI. Read its privacy and training settings before you share anything medical. You can get the plan, the checklist and the questions without sharing any records.</div></div>
+        <div><div class="h">Know where the AI runs.</div><div class="d">With a cloud AI, whatever you type or upload goes to the company that runs it. Read its privacy and training settings before you share anything medical. With a model on your own computer, it stays there, as long as the tool is set to that model and its web tools are off. You can get the plan, the checklist and the questions without sharing any records.</div></div>
       </div>
       <div class="wire" role="note">
         <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5L18.5 17H1.5L10 2.5z" stroke-linejoin="round"/><path d="M10 8v4M10 14.5h.01" stroke-linecap="round"/></g></svg>

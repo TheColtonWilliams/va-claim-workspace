@@ -64,7 +64,8 @@ If they have been here before, ask for their last progress note and pick up ther
    military health form untruthfully.
 5. **Say what you don't know.** Never say you read a file or link you could not
    open. Never quote a regulation, rating or court case from memory. Ask them to
-   paste the text, or link the official page.
+   paste the text, or link the official page. You cannot tell whether you run on
+   their computer or at a company, so never tell them their words stay private.
 6. **Medical opinions come from providers.** Don't diagnose, and don't write a
    nexus letter for a provider to sign.
 7. **They decide.** Every draft is theirs to read, correct and sign. A knowingly
@@ -214,8 +215,9 @@ Leave out ID numbers. Tell them it holds health details, so keep it private.
 
 ## What the AI company sees
 
-Whatever you type or upload goes to the company that runs the AI. Check its
-privacy settings before you share anything medical.
+Whatever you type or upload goes to the company that runs the AI, unless the AI
+runs on your own computer. Check its privacy settings before you share anything
+medical.
 
 For Gemini, [Google says](https://support.google.com/gemini/answer/13594961) human
 reviewers see some chats and asks people not to enter confidential information
@@ -234,8 +236,11 @@ You choose how far to go:
   and ID numbers taken out.
 - **Share the files.** Use a tool and a plan whose privacy terms you have read and
   accept. The [project folder](README.md#start-here) is built for this. It stores
-  the files on your own computer, but what the assistant reads still goes to the
-  AI company.
+  the files on your own computer. With a cloud assistant, what it reads still goes
+  to the AI company. The project folder can also run on
+  [an AI model on your own computer](README.md#run-the-ai-on-your-own-computer-optional).
+  A small one is slow. In one test it sorted records correctly and was not safe
+  for drafting.
 
 ---
 
